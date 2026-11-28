@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="230" viewBox="0 0 360 230">
+  <rect width="360" height="230" rx="12" fill="#fffdfa" stroke="#ddd5ca"/>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1c2a39"/>
+    </marker>
+  </defs>
+  <g stroke="#1c2a39" stroke-width="2.5" marker-end="url(#punta)">
+    <line x1="88" y1="60" x2="268" y2="60"/>
+    <line x1="80" y1="77" x2="159" y2="157"/>
+    <line x1="200" y1="157" x2="279" y2="78"/>
+  </g>
+  <g fill="#fbeee2" stroke="#8b3f1d" stroke-width="2.5">
+    <circle cx="62" cy="60" r="26"/>
+    <circle cx="296" cy="60" r="26"/>
+    <circle cx="180" cy="176" r="26"/>
+  </g>
+  <g font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c2a39" text-anchor="middle">
+    <text x="62" y="68">A</text>
+    <text x="296" y="68">B</text>
+    <text x="180" y="184">C</text>
+  </g>
+</svg>

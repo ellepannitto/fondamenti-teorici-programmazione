@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="340" viewBox="0 0 360 340">
+  <rect width="360" height="340" rx="12" fill="#fffdfa" stroke="#ddd5ca"/>
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#1c2a39"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#1c2a39" stroke-width="2.5" marker-end="url(#punta)">
+    <path d="M88.0 62.0 Q180.0 62.0 270.0 62.0"/>
+    <path d="M74.8 84.6 Q103.4 135.2 154.5 158.4"/>
+    <path d="M278.8 79.6 Q239.0 116.0 200.7 151.1"/>
+    <path d="M167.2 147.4 Q138.6 96.8 87.5 73.6"/>
+    <path d="M160.8 187.6 Q121.0 224.0 82.7 259.1"/>
+    <path d="M278.8 260.4 Q239.0 224.0 200.7 188.9"/>
+  </g>
+  <g fill="#fbeee2" stroke="#8b3f1d" stroke-width="2.5">
+    <circle cx="62" cy="62" r="26"/>
+    <circle cx="298" cy="62" r="26"/>
+    <circle cx="180" cy="170" r="26"/>
+    <circle cx="62" cy="278" r="26"/>
+    <circle cx="298" cy="278" r="26"/>
+  </g>
+  <g font-family="Avenir Next, Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#1c2a39" text-anchor="middle">
+    <text x="62" y="70">A</text>
+    <text x="298" y="70">B</text>
+    <text x="180" y="178">C</text>
+    <text x="62" y="286">D</text>
+    <text x="298" y="286">E</text>
+  </g>
+</svg>

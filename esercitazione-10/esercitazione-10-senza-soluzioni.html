@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esercitazione 10 - 30/11</title>
+<link rel="stylesheet" href="../assets/documento.css">
+</head>
+<body>
+<main class="page">
+<h1 id="esercitazione-10---3011">Esercitazione 10 - 30/11</h1><p>Argomenti:</p><ul><li><strong>array associativi</strong>: associare un valore a una <strong>chiave</strong> (di solito una stringa), dot notation</li><li><strong>metodi</strong>: funzioni dentro un oggetto, e <code>this</code></li><li><strong>grafi</strong> come array associativi: liste di adiacenza, gradi, cammini, proprietà riflessiva, simmetrica e transitiva</li><li><strong>matrici</strong>: matrice di adiacenza, trasposta, quadrati magici</li></ul><p>Per le matrici, ripassate l&#x27;<a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#recap-3-le-matrici">Esercitazione 9, Recap 3 · Le matrici</a>.</p><h2 id="indice-degli-esercizi">Indice degli esercizi</h2><table><thead><tr><th>Esercizio</th><th>Argomento</th></tr></thead><tbody><tr><td><a href="#esercizio-1">Esercizio 1</a></td><td>Array associativo: contare le lettere</td></tr><tr><td><a href="#esercizio-2">Esercizio 2</a></td><td>Una rubrica con un array associativo</td></tr><tr><td><a href="#esercizio-3">Esercizio 3</a></td><td>Un grafo come array associativo</td></tr><tr><td><a href="#esercizio-4">Esercizio 4</a></td><td>Costruire un grafo e seguire un cammino</td></tr><tr><td><a href="#esercizio-5">Esercizio 5</a></td><td>Grafi riflessivi, simmetrici e transitivi</td></tr><tr><td><a href="#esercizio-6">Esercizio 6</a></td><td>Dal grafo alla matrice di adiacenza</td></tr><tr><td><a href="#esercizio-7">Esercizio 7</a></td><td>La matrice trasposta</td></tr><tr><td><a href="#esercizio-8">Esercizio 8</a></td><td>Quadrati magici</td></tr></tbody></table><h2 id="recap-1-gli-array-associativi">Recap 1 · Gli array associativi</h2><p>Un array normale associa un valore a un <strong>indice numerico</strong> (<code>v[0]</code>, <code>v[1]</code>, ...). In un <strong>array associativo</strong> si associa un valore a una <strong>chiave</strong>, di solito una stringa. In JavaScript si usa un <strong>oggetto</strong>:</p><pre><code class="language-js">let studente = {};                              // oggetto vuoto
+studente[&quot;nome&quot;] = &quot;Anna&quot;;                      // si crea la chiave &quot;nome&quot;
+studente[&quot;matricola&quot;] = 12345;
+studente[&quot;eta&quot;] = 20;
+
+console.log(studente[&quot;nome&quot;]);                  // Anna
+console.log(studente);                          // { nome: &#x27;Anna&#x27;, matricola: 12345, eta: 20 }</code></pre><p>Operazioni utili:</p><pre><code class="language-js">studente[&quot;eta&quot;] = 21;                           // cambia il valore di una chiave esistente
+console.log(&quot;nome&quot; in studente);                // true: la chiave esiste
+console.log(&quot;indirizzo&quot; in studente);           // false
+console.log(studente[&quot;indirizzo&quot;]);             // undefined: una chiave che non c&#x27;è
+
+for (let chiave in studente) {                  // scorre le CHIAVI
+  console.log(chiave, studente[chiave]);
+}</code></pre><p>Nel ciclo <code>for ... in</code> la variabile assume, a ogni giro, <strong>una chiave</strong> (una stringa); il valore corrispondente si legge con <code>studente[chiave]</code>. Le chiavi sono nell&#x27;ordine in cui sono state inserite.</p><h3 id="la-dot-notation">La dot notation</h3><p>Una chiave si può raggiungere anche con il <strong>punto</strong>, scrivendo il suo nome dopo quello dell&#x27;array associativo. È la <strong>dot notation</strong>: <code>studente.nome</code> equivale a <code>studente[&quot;nome&quot;]</code>, e si può usare sia per leggere sia per scrivere.</p><pre><code class="language-js">let corso = {};
+corso.titolo = &quot;Programmazione&quot;;                // crea la chiave &quot;titolo&quot;
+corso.crediti = 12;
+corso.crediti = 9;                              // cambia il valore
+console.log(corso.titolo);                      // Programmazione
+console.log(corso[&quot;crediti&quot;]);                  // 9: le due forme sono equivalenti</code></pre><p>Dopo il punto, però, il nome è preso <strong>alla lettera</strong>: non è una variabile.</p><pre><code class="language-js">let campo = &quot;titolo&quot;;
+console.log(corso[campo]);                      // Programmazione: la chiave è il valore di campo, cioè &quot;titolo&quot;
+console.log(corso.campo);                       // undefined: cerca una chiave che si chiama &quot;campo&quot;</code></pre><p>Quindi:</p><ul><li>se la chiave è <strong>scritta nel codice</strong>, si possono usare entrambe le forme;</li><li>se la chiave è contenuta in una <strong>variabile</strong> (come in un ciclo <code>for ... in</code>) o è il risultato di un&#x27;espressione, servono le <strong>parentesi quadre</strong>;</li><li>servono le parentesi quadre anche se la chiave non è un nome valido per una variabile, per esempio perché contiene spazi o inizia con una cifra: <code>corso[&quot;anno accademico&quot;]</code>.</li></ul><p>Nelle slide del corso un array associativo è dichiarato anche con <code>[]</code> o con <code>new Object()</code>: noi useremo sempre <code>{}</code>.</p><h2 id="recap-2-i-metodi">Recap 2 · I metodi</h2><p>In un array associativo (cioè un oggetto) il valore di una chiave può essere di qualsiasi tipo, anche una <strong>funzione</strong>. Una funzione salvata in un oggetto si chiama <strong>metodo</strong>, e si chiama con la dot notation, aggiungendo le <strong>parentesi</strong>: <code>oggetto.metodo()</code>.</p><pre><code class="language-js">let cane = {};
+cane.nome = &quot;Fido&quot;;
+cane.verso = function () {                      // un metodo
+  return &quot;Bau!&quot;;
+};
+
+console.log(cane.verso());                      // Bau!</code></pre><p>Le parentesi fanno la differenza: <code>cane.verso</code> è la funzione stessa, <code>cane.verso()</code> la <strong>esegue</strong> e dà il valore che restituisce.</p><p>Per usare dentro un metodo i dati <strong>dello stesso oggetto</strong> si scrive <code>this</code>, che indica l&#x27;oggetto su cui il metodo è stato chiamato. Un metodo può avere dei parametri, come ogni funzione.</p><pre><code class="language-js">let rettangolo = {
+  base: 3,
+  altezza: 4,
+  area: function () {
+    return this.base * this.altezza;
+  },
+  ingrandisci: function (k) {
+    this.base = this.base * k;
+    this.altezza = this.altezza * k;
+  }
+};
+
+console.log(rettangolo.area());                 // 12
+rettangolo.ingrandisci(2);
+console.log(rettangolo.area());                 // 48</code></pre><p>Senza <code>this</code>, scrivendo solo <code>base</code>, si cercherebbe una variabile chiamata <code>base</code>, che non esiste.</p><p>Un metodo come <code>ingrandisci</code> <strong>modifica</strong> l&#x27;oggetto su cui è chiamato, mentre <code>area</code> si limita a leggerlo e a <strong>restituire</strong> un risultato.</p><p>I metodi si usano anche senza averli scritti: <code>split</code> e <code>join</code> sono metodi <strong>predefiniti</strong> di stringhe e array, e si chiamano allo stesso modo.</p><p>Attenzione: in un ciclo <code>for ... in</code> compaiono <strong>tutte</strong> le chiavi, comprese quelle che contengono un metodo.</p><h2 id="esercizio-1">Esercizio 1</h2><p><em>Ripasso:</em> <a href="#recap-1-gli-array-associativi">Recap 1 · Gli array associativi</a>.</p><p>Scrivere una funzione <code>conta(s)</code> che riceve una stringa e restituisce un <strong>array associativo</strong> in cui a ogni lettera presente in <code>s</code> è associato <strong>il numero di volte in cui compare</strong>. Poi stampare il risultato, una lettera per riga.</p><p>Ad esempio <code>conta(&quot;banana&quot;)</code> restituisce <code>{ b: 1, a: 3, n: 2 }</code>.</p><h2 id="esercizio-2">Esercizio 2</h2><p><em>Ripasso:</em> <a href="#recap-1-gli-array-associativi">Recap 1 · Gli array associativi</a> e <a href="#recap-2-i-metodi">Recap 2 · I metodi</a>.</p><p>Una rubrica è un oggetto con la chiave <code>contatti</code>: un array associativo che associa a ogni <strong>nome</strong> un <strong>numero di telefono</strong> (stringa). Le operazioni sulla rubrica sono i suoi <strong>metodi</strong>.</p><pre><code class="language-js">let rubrica = {
+  contatti: {
+    Anna: &quot;3331112222&quot;,
+    Luca: &quot;3334445555&quot;,
+    Sara: &quot;3336667777&quot;
+  }
+};</code></pre><p><strong>A.</strong> Aggiungere alla rubrica un metodo <code>cerca(nome)</code> che restituisce il numero associato a <code>nome</code>, oppure la stringa <code>&quot;non trovato&quot;</code> se il nome non è in rubrica. Ad esempio <code>rubrica.cerca(&quot;Luca&quot;)</code> restituisce <code>&quot;3334445555&quot;</code>.</p><p><strong>B.</strong> Aggiungere un metodo <code>nomiDa(lettera)</code> che restituisce un <strong>array</strong> con i nomi che iniziano con <code>lettera</code>. Con la rubrica di sopra, <code>rubrica.nomiDa(&quot;L&quot;)</code> restituisce <code>[ &#x27;Luca&#x27; ]</code>.</p><p><strong>C.</strong> Cosa succede, dopo <code>rubrica.contatti[&quot;Anna&quot;] = &quot;3339998888&quot;;</code>, al numero di Anna? E quanti contatti ha la rubrica?</p><p><strong>D.</strong> Perché conviene tenere i contatti in <code>contatti</code>, invece di metterli direttamente in <code>rubrica</code> accanto ai metodi?</p><h2 id="recap-3-un-grafo-come-array-associativo">Recap 3 · Un grafo come array associativo</h2><p>Un <strong>grafo orientato</strong> è formato da <strong>vertici</strong> e <strong>archi</strong>: ogni arco va da un vertice a un altro. Lo si può rappresentare con un array associativo in cui:</p><ul><li>ogni <strong>chiave</strong> è un vertice;</li><li>il <strong>valore</strong> associato è l&#x27;<strong>array</strong> dei vertici raggiunti dagli archi che escono da quel vertice, la sua <strong>lista di adiacenza</strong>.</li></ul><p>Ad esempio, il grafo con gli archi <code>A → B</code>, <code>A → C</code> e <code>C → B</code> si disegna così, con un cerchio per ogni vertice e una <strong>freccia</strong> per ogni arco:</p><p><img src="grafo-recap.svg" alt="Grafo orientato con i vertici A, B, C e gli archi da A a B, da A a C e da C a B"></p><p>e come array associativo si scrive così:</p><pre><code class="language-js">let G = {
+  A: [&quot;B&quot;, &quot;C&quot;],
+  B: [],
+  C: [&quot;B&quot;]
+};
+
+console.log(G[&quot;A&quot;]);                            // [ &#x27;B&#x27;, &#x27;C&#x27; ]: i vertici raggiunti da A
+console.log(G[&quot;A&quot;].length);                     // 2: quanti archi escono da A
+console.log(G[&quot;A&quot;][1]);                         // C</code></pre><ul><li>Un vertice <strong>senza archi uscenti</strong> compare comunque come chiave, con un array vuoto: senza la chiave, il vertice non farebbe parte del grafo.</li><li>Il grafo è <strong>orientato</strong>: che in <code>G[&quot;A&quot;]</code> ci sia <code>&quot;B&quot;</code> non vuol dire che in <code>G[&quot;B&quot;]</code> ci sia <code>&quot;A&quot;</code>.</li><li>Con <code>for (let u in G)</code> si scorrono i <strong>vertici</strong>; con un <code>for</code> sugli indici di <code>G[u]</code> si scorrono gli archi che escono da <code>u</code>. Due cicli annidati permettono quindi di visitare <strong>tutti gli archi</strong>.</li><li>Se il nome del vertice è in una variabile servono le parentesi quadre: <code>G[u]</code>, non <code>G.u</code>.</li></ul><h2 id="esercizio-3">Esercizio 3</h2><p><em>Ripasso:</em> <a href="#recap-3-un-grafo-come-array-associativo">Recap 3 · Un grafo come array associativo</a>.</p><p>Si consideri il grafo orientato in figura:</p><p><img src="grafo-esercizio-3.svg" alt="Grafo orientato con i vertici A, B, C, D, E e gli archi A → B, A → C, B → C, C → A, C → D, E → C"></p><p><strong>A.</strong> Scrivere l&#x27;array associativo <code>L</code> che rappresenta il grafo. Quanto valgono <code>L[&quot;C&quot;]</code>, <code>L.C.length</code> e <code>L[&quot;D&quot;]</code>?</p><p><strong>B.</strong> Scrivere un programma che stampi, per ogni vertice, una riga come <code>A -&gt; B, C</code>.</p><p><strong>C.</strong> Scrivere le funzioni:</p><ul><li><code>contiene(v, x)</code>: restituisce <code>true</code> se l&#x27;array <code>v</code> contiene <code>x</code>;</li><li><code>esisteArco(L, u, w)</code>: restituisce <code>true</code> se c&#x27;è un arco da <code>u</code> a <code>w</code>;</li><li><code>gradoUscente(L, u)</code>: restituisce il numero di archi che <strong>escono</strong> da <code>u</code>;</li><li><code>gradoEntrante(L, u)</code>: restituisce il numero di archi che <strong>entrano</strong> in <code>u</code>.</li></ul><p><strong>D.</strong> Un <strong>pozzo</strong> è un vertice da cui non esce nessun arco. Scrivere una funzione <code>pozzi(L)</code> che restituisce l&#x27;array dei pozzi del grafo.</p><h2 id="esercizio-4">Esercizio 4</h2><p><em>Ripasso:</em> <a href="#recap-3-un-grafo-come-array-associativo">Recap 3 · Un grafo come array associativo</a> e l&#x27;Esercizio 3 (la funzione <code>esisteArco</code>).</p><p>Un grafo si può descrivere anche con l&#x27;array dei suoi vertici e l&#x27;array dei suoi archi, in cui ogni arco è un array di due elementi, la partenza e l&#x27;arrivo:</p><pre><code class="language-js">let vertici = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;];
+let archi = [[&quot;A&quot;, &quot;B&quot;], [&quot;B&quot;, &quot;C&quot;], [&quot;C&quot;, &quot;A&quot;], [&quot;C&quot;, &quot;D&quot;]];</code></pre><p><strong>A.</strong> Scrivere una funzione <code>costruisciGrafo(vertici, archi)</code> che restituisce il grafo come array associativo di liste di adiacenza. Perché non basta ricevere solo gli archi?</p><p><strong>B.</strong> Un <strong>cammino</strong> è una sequenza di vertici in cui da ciascuno c&#x27;è un arco verso il successivo. Scrivere una funzione <code>camminoValido(L, cammino)</code> che restituisce <code>true</code> se l&#x27;array <code>cammino</code> è un cammino del grafo <code>L</code>. Provarla con <code>[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]</code> e con <code>[&quot;A&quot;, &quot;C&quot;, &quot;D&quot;]</code>.</p><p><strong>C.</strong> Scrivere una funzione <code>grafoInverso(L)</code> che restituisce un <strong>nuovo grafo</strong> con gli stessi vertici e tutti gli archi <strong>rovesciati</strong>, senza modificare <code>L</code>.</p><h2 id="esercizio-5">Esercizio 5</h2><p><em>Ripasso:</em> <a href="#recap-3-un-grafo-come-array-associativo">Recap 3 · Un grafo come array associativo</a> e l&#x27;Esercizio 3 (la funzione <code>esisteArco</code>).</p><p>Un grafo orientato può rappresentare una <strong>relazione</strong> tra i suoi vertici: c&#x27;è un arco da <code>u</code> a <code>w</code> quando <code>u</code> è in relazione con <code>w</code>. Un arco da un vertice a se stesso si chiama <strong>cappio</strong>. Il grafo è:</p><ul><li><strong>riflessivo</strong> se <strong>ogni</strong> vertice ha un cappio;</li><li><strong>simmetrico</strong> se, <strong>per ogni</strong> arco <code>u → w</code>, c&#x27;è anche l&#x27;arco <code>w → u</code>;</li><li><strong>transitivo</strong> se, <strong>ogni volta</strong> che ci sono gli archi <code>u → v</code> e <code>v → w</code>, c&#x27;è anche l&#x27;arco <code>u → w</code>.</li></ul><p>Si considerino questi tre grafi:</p><pre><code class="language-js">let G1 = {
+  A: [&quot;A&quot;, &quot;B&quot;],
+  B: [&quot;A&quot;, &quot;B&quot;],
+  C: [&quot;C&quot;]
+};
+
+let G2 = {
+  A: [&quot;B&quot;, &quot;C&quot;],
+  B: [&quot;C&quot;],
+  C: []
+};
+
+let G3 = {
+  A: [&quot;A&quot;, &quot;B&quot;],
+  B: [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;],
+  C: [&quot;B&quot;, &quot;C&quot;]
+};</code></pre><p><strong>A.</strong> Disegnate i tre grafi e stabilite <strong>a mano</strong> quali proprietà rispetta ciascuno. Quando una proprietà non vale, indicate un <strong>controesempio</strong>.</p><p><strong>B.</strong> Scrivere una funzione <code>riflessivo(L)</code> che restituisce <code>true</code> se il grafo <code>L</code> è riflessivo, <code>false</code> altrimenti.</p><p><strong>C.</strong> Scrivere una funzione <code>simmetrico(L)</code>.</p><p><strong>D.</strong> Scrivere una funzione <code>transitivo(L)</code>.</p><p><strong>E.</strong> Una relazione che è riflessiva, simmetrica e transitiva si chiama <strong>relazione di equivalenza</strong>. Scrivere una funzione <code>equivalenza(L)</code> e provarla sui tre grafi.</p><h2 id="esercizio-6">Esercizio 6</h2><p><em>Ripasso:</em> <a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#recap-3-le-matrici">Esercitazione 9, Recap 3 · Le matrici</a> (come costruire una matrice), <a href="#recap-3-un-grafo-come-array-associativo">Recap 3 · Un grafo come array associativo</a> e l&#x27;Esercizio 3 (la funzione <code>contiene</code>).</p><p>Un grafo orientato è dato con le sue liste di adiacenza, nell&#x27;array associativo <code>L</code>, e con l&#x27;array <code>V</code> che contiene i vertici in ordine:</p><pre><code class="language-js">let V = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;];
+let L = {
+  A: [&quot;B&quot;, &quot;C&quot;],
+  B: [&quot;C&quot;],
+  C: [&quot;A&quot;, &quot;D&quot;],
+  D: []
+};</code></pre><p>La <strong>matrice di adiacenza</strong> è una matrice quadrata con una riga e una colonna per ogni vertice: l&#x27;elemento <code>M[i][j]</code> vale <code>1</code> se c&#x27;è un arco da <code>V[i]</code> a <code>V[j]</code>, e <code>0</code> altrimenti.</p><p><strong>A.</strong> Scrivere a mano la matrice di adiacenza di questo grafo.</p><p><strong>B.</strong> Scrivere una funzione <code>matriceAdiacenza(V, L)</code> che restituisce la matrice di adiacenza. Stampare la matrice per righe.</p><h2 id="esercizio-7">Esercizio 7</h2><p><em>Ripasso:</em> <a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#recap-3-le-matrici">Esercitazione 9, Recap 3 · Le matrici</a> (come costruire una matrice nuova).</p><p>La <strong>trasposta</strong> di una matrice <code>m</code> con <code>n</code> righe e <code>k</code> colonne è la matrice <code>t</code> con <code>k</code> righe e <code>n</code> colonne tale che <code>t[j][i] == m[i][j]</code>: righe e colonne si scambiano. Ad esempio:</p><pre><code>m = [ [1, 2, 3],        t = [ [1, 4],
+      [4, 5, 6] ]             [2, 5],
+                              [3, 6] ]</code></pre><p><strong>A.</strong> Scrivere una funzione <code>trasposta(m)</code> che <strong>restituisce</strong> la trasposta di <code>m</code>, senza modificare <code>m</code>.</p><p><strong>B.</strong> Scrivere una funzione <code>simmetrica(m)</code> che restituisce <code>true</code> se la matrice (quadrata) coincide con la sua trasposta, cioè se <code>m[i][j] == m[j][i]</code> per ogni <code>i</code> e <code>j</code>.</p><h2 id="esercizio-8">Esercizio 8</h2><p><em>Ripasso:</em> <a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#recap-3-le-matrici">Esercitazione 9, Recap 3 · Le matrici</a> (matrice quadrata) e l&#x27;<a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#esercizio-6">Esercizio 6 dell&#x27;Esercitazione 9</a> (le diagonali).</p><p>Un <strong>quadrato magico</strong> è una matrice quadrata in cui la somma degli elementi di <strong>ogni riga</strong>, di <strong>ogni colonna</strong> e delle <strong>due diagonali</strong> è sempre la stessa. Ad esempio, qui tutte le somme valgono <code>15</code>:</p><pre><code class="language-js">let q = [
+  [2, 7, 6],
+  [9, 5, 1],
+  [4, 3, 8]
+];</code></pre><p><strong>A.</strong> Scrivere una funzione <code>magico(m)</code> che restituisce <code>true</code> se la matrice quadrata <code>m</code> è un quadrato magico, <code>false</code> altrimenti. Conviene dividere il problema in funzioni più piccole.</p><p><strong>B.</strong> Provarla su <code>q</code> e su queste due matrici. Perché non basta controllare le righe e le colonne? E perché non bastano le righe e le diagonali?</p><pre><code class="language-js">let r = [
+  [1, 2, 3],
+  [2, 3, 1],
+  [3, 1, 2]
+];
+
+let t = [
+  [1, 2, 3],
+  [1, 2, 3],
+  [1, 2, 3]
+];</code></pre><p><strong>C.</strong> Un quadrato magico <code>n × n</code> si dice <strong>normale</strong> se contiene tutti i numeri interi da <code>1</code> a <code>n * n</code>, ciascuno una volta sola. Scrivere una funzione <code>normale(m)</code> che restituisce <code>true</code> se <code>m</code> contiene esattamente quei numeri.</p>
+<footer>
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license">
+<img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="CC BY-NC-SA 4.0">
+</a>
+Ludovica Pannitto - Università di Pisa -
+<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a>
+</footer>
+</main>
+</body>
+</html>
