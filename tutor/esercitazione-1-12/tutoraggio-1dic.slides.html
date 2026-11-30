@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutoraggio — Cicli, array e stringhe — Senza soluzioni</title>
+<link rel="stylesheet" href="./assets/slides.css">
+</head>
+<body>
+<div class="deck" role="region" aria-label="Diapositive">
+<section class="slide title-slide active" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <p class="eyebrow">Fondamenti Teorici e Programmazione</p>
+    <h1>Tutoraggio - lezione del 1 dicembre</h1>
+    <p>Cicli, array e stringhe</p>
+    <p class="instructions">Freccia destra o spazio per avanzare, freccia sinistra per tornare indietro — oppure i pulsanti "Indietro" e "Avanti" in fondo alla pagina.</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="indice">Indice</h2>
+    <table>
+      <thead><tr><th>Argomento</th><th>Slide</th></tr></thead>
+      <tbody>
+        <tr><td>Indici e ciclo sugli array</td><td><a href="#esercizio-indici">Diagnosi iniziale</a></td></tr>
+        <tr><td>Il modello del ciclo</td><td><a href="#ciclo-base">Ciclo in quattro parti</a></td></tr>
+        <tr><td>Array di numeri</td><td><a href="#attivita-array">Attività con i voti</a></td></tr>
+        <tr><td>Errori sugli indici</td><td><a href="#errore-indice">Previsioni sugli errori</a></td></tr>
+        <tr><td>Stringhe</td><td><a href="#stringhe-indici">Indici e caratteri</a></td></tr>
+        <tr><td>Array di stringhe</td><td><a href="#array-stringhe">Indici, ciclo, contare e cercare</a></td></tr>
+        <tr><td>Inversione di stringa e array</td><td><a href="#inverti-stringa">Inversione</a></td></tr>
+        <tr><td>Palindroma</td><td><a href="#palindroma">Sfida finale</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="esercizio-indici">Prevedete i risultati</h2>
+    <pre><code>let valori = [10, 20, 30];</code></pre>
+    <ul><li><code>valori.length</code></li><li><code>valori[0]</code></li><li><code>valori[1]</code></li><li><code>valori[valori.length - 1]</code></li></ul>
+    <p>Prima delle risposte: qual è il primo indice? Qual è l’ultimo indice valido?</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="ciclo-base">Ciclo in quattro parti</h2>
+    <pre><code>for (let i = 0; i &lt; lunghezza; i++) {
+  // usa la posizione i
+}</code></pre>
+    <p>Domanda: quali sono le quattro parti del ciclo e a cosa serve ciascuna?</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="completate-ciclo">Completate il ciclo</h2>
+    <pre><code>let numeri = [4, 8, 2];</code></pre>
+    <p>Scrivete un ciclo che stampi tutti gli elementi dell’array.</p>
+    <pre><code>for (let i = __________; i &lt; __________; i++) {
+  console.log(__________);
+}</code></pre>
+    <p>Domanda: cosa cambia in ogni giro?</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="attivita-array">Array di numeri</h2>
+    <pre><code>let voti = [18, 24, 30, 27, 21];</code></pre>
+    <ol><li>Stampare tutti i voti.</li><li>Calcolare la somma.</li><li>Trovare il voto massimo.</li><li>Contare i voti almeno pari a 24.</li></ol>
+    <p>Per ogni soluzione: cosa viene ricordato nella variabile durante il ciclo?</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="array-stampa-somma">Array — stampa e somma</h2>
+    <h3>A. Stampare tutti i voti</h3>
+    <pre><code>for (let i = 0; i &lt; voti.length; i++) {
+  // completare
+}</code></pre>
+    <h3>B. Sommare</h3>
+    <pre><code>let somma = 0;
+for (let i = 0; i &lt; voti.length; i++) {
+  // completare
+}</code></pre>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="array-massimo-contatore">Array — massimo e contatore</h2>
+    <h3>C. Voto massimo</h3>
+    <p>Partite dal primo elemento e confrontate tutti gli elementi successivi.</p>
+    <pre><code>let massimo = voti[0];
+// ciclo e confronto</code></pre>
+    <h3>D. Contatore</h3>
+    <pre><code>let conta = 0;
+// ciclo e condizione: voti[i] &gt;= 24</code></pre>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="errore-indice">Quale indice è sbagliato?</h2>
+    <pre><code>for (let i = 0; i &lt;= voti.length; i++) {
+  console.log(voti[i]);
+}</code></pre>
+    <ul><li>Qual è l’indice dell’ultimo elemento?</li><li>Qual è il primo indice non valido?</li><li>Cosa stampa <code>voti[voti.length]</code>?</li></ul>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="stringhe-indici">Una stringa è una sequenza leggibile</h2>
+    <pre><code>let s = "ciao";
+console.log(s.length);
+console.log(s[0]);
+console.log(s[s.length - 1]);
+console.log(s[4]);</code></pre>
+    <p>Prevedete i quattro risultati prima di eseguirli.</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="attivita-vocali">Attività 2 — Vocali</h2>
+    <p>Scrivere <code>contaVocali(s)</code>, contando solo le vocali minuscole.</p>
+    <pre><code>function contaVocali(s) {
+  // ciclo sugli indici
+  // confronto con a, e, i, o, u
+  // incremento del contatore
+  // restituzione del risultato
+}</code></pre>
+    <p>Ogni confronto va scritto per intero:</p>
+    <pre><code>c == "a" || c == "e" || c == "i" || c == "o" || c == "u"</code></pre>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="immutabile">Stringhe immutabili</h2>
+    <pre><code>let s = "ciao";
+s[0] = "M";
+console.log(s);</code></pre>
+    <p>Previsione: cosa stampa il programma e perché?</p>
+    <pre><code>let risultato = "";
+// per ogni posizione:
+// al posto della posizione 0 aggiungi "M"
+// negli altri casi aggiungi s[i]
+s = risultato;</code></pre>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="array-stringhe">Array di stringhe: indici e ciclo</h2>
+    <pre><code>let nomi = ["Anna", "Luca", "Sara", "Marco"];</code></pre>
+    <ol><li>Prevedete: <code>nomi.length</code>, <code>nomi[0]</code>, <code>nomi[nomi.length - 1]</code>, <code>nomi[1][0]</code>, <code>nomi[4]</code>.</li><li>Stampate tutti i nomi con un ciclo.</li></ol>
+    <p>Domanda: <code>nomi[2]</code> è una stringa. Come si legge la sua prima lettera?</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="array-stringhe-cerca">Array di stringhe: contare e cercare</h2>
+    <pre><code>let nomi = ["Anna", "Luca", "Sara", "Marco"];</code></pre>
+    <ol><li>Contare i nomi con almeno 4 lettere (<code>nomi[i].length &gt;= 4</code>).</li><li>Trovare il nome più lungo, partendo da <code>nomi[0]</code>.</li><li>Contare i nomi che iniziano con "A" o con "M" (<code>nomi[i][0]</code>).</li></ol>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="inverti-stringa">Invertire una stringa</h2>
+    <p>Costruire <code>"oaic"</code> partendo da <code>"ciao"</code>.</p>
+    <pre><code>let s = "ciao";
+let inversa = "";
+
+// iniziare da s.length - 1
+// continuare finché i &gt;= 0
+// aggiungere s[i] a inversa
+
+console.log(inversa);</code></pre>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="inverti-array">Invertire un array sul posto</h2>
+    <pre><code>let numeri = [1, 2, 3, 4, 5];</code></pre>
+    <p><strong>«Sul posto»</strong> significa modificare lo stesso array <code>numeri</code>, senza crearne uno nuovo.</p>
+    <p>Scambiare significa copiare i valori nelle posizioni opposte:</p>
+    <pre><code>(0, 4)
+(1, 3)
+2 resta al centro</code></pre>
+    <p>Prima si scambiano <code>1</code> e <code>5</code>, poi <code>2</code> e <code>4</code>. Il risultato è <code>[5, 4, 3, 2, 1]</code>.</p>
+    <p>La posizione simmetrica di <code>i</code> si calcola con:</p>
+    <pre><code>j = numeri.length - 1 - i</code></pre>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="variabile-temp">Lo scambio con una variabile temporanea</h2>
+    <pre><code>let i = 0;
+let j = numeri.length - 1;
+while (i &lt; j) {
+  // salvare numeri[i]
+  // copiare numeri[j] in numeri[i]
+  // copiare il valore salvato in numeri[j]
+  i++;
+  j--;
+}</code></pre>
+    <p><code>temp</code> conserva provvisoriamente il valore in <code>numeri[i]</code>. Senza <code>temp</code>, quando scriviamo <code>numeri[i] = numeri[j]</code>, il valore originale di <code>numeri[i]</code> andrebbe perso e non potremmo più copiarlo in <code>numeri[j]</code>.</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="palindroma">Palindroma</h2>
+    <p>Prevedete il risultato per:</p>
+    <pre><code>"anna"
+"ciao"
+"itopinonavevanonipoti"</code></pre>
+    <pre><code>let i = 0;
+let j = s.length - 1;
+while (i &lt; j) {
+  // confrontare s[i] e s[j]
+  i++;
+  j--;
+}</code></pre>
+    <p>Scrivete la funzione che restituisce <code>true</code> o <code>false</code>.</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="checkout">Controllo rapido dei concetti fondamentali</h2>
+    <p>Rispondete nella chat con una sola riga per ogni punto:</p>
+    <ol><li>Qual è l’ultimo indice valido di un array o di una stringa?</li><li>Quali valori assume <code>i</code> in un ciclo <code>for (let i = 0; i &lt; lunghezza; i++)</code>?</li><li>A cosa serve una variabile contatore o accumulatore?</li><li>Si può modificare un carattere di una stringa con <code>s[0] = "M"</code>?</li></ol>
+  </div>
+</section>
+
+</div>
+<div class="sr-only" id="slide-announcer" aria-live="polite" aria-atomic="true"></div>
+<div class="controls">
+  <div class="nav">
+    <button type="button" id="prev">Indietro</button>
+    <button type="button" id="next">Avanti</button>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progress"></div></div>
+  <div class="counter" id="counter" aria-hidden="true">1 / 17</div>
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license" style="display:flex;align-items:center;opacity:0.6;">
+    <img src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" alt="CC BY-NC-SA 4.0" style="height:15px;border-radius:0;margin:0;">
+  </a>
+</div>
+<script src="./assets/slides.js"></script>
+</body>
+</html>
