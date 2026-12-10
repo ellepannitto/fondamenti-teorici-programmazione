@@ -8,216 +8,185 @@
 </head>
 <body>
 <main class="page">
-<h1 id="esercitazione-11---0912">Esercitazione 11 - 09/12</h1><p>Argomenti: <strong>ripasso</strong> della seconda parte del corso.</p><ul><li><strong>cicli annidati</strong></li><li><strong>funzioni ricorsive</strong></li><li><strong>array</strong>: ricerca, costruzione, ordinamento</li><li><strong>array associativi</strong></li></ul><h2 id="indice-degli-esercizi">Indice degli esercizi</h2><table><thead><tr><th>Esercizio</th><th>Argomento</th></tr></thead><tbody><tr><td><a href="#esercizio-1">Esercizio 1</a></td><td>Cicli annidati: lettere in comune e sottostringhe</td></tr><tr><td><a href="#esercizio-2">Esercizio 2</a></td><td>Funzioni ricorsive sugli array</td></tr><tr><td><a href="#esercizio-3">Esercizio 3</a></td><td>Ordinare un array</td></tr><tr><td><a href="#esercizio-4">Esercizio 4</a></td><td>Array associativi: le parole di un testo</td></tr><tr><td><a href="#esercizio-5">Esercizio 5</a></td><td>Tutto insieme: un registro di studenti</td></tr></tbody></table><h2 id="esercizio-1">Esercizio 1</h2><p><em>Ripasso:</em> <a href="../esercitazione-5/esercitazione-5-senza-soluzioni.html">Esercitazione 5</a> (cicli annidati) e <a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#recap-2-le-stringhe">Esercitazione 9, Recap 2 · Le stringhe</a>.</p><p>In questo esercizio <strong>non si usano i metodi</strong> delle stringhe: solo <code>length</code>, <code>s[i]</code> e i cicli.</p><p><strong>A.</strong> Scrivere una funzione <code>comuni(s, t)</code> che restituisce una stringa con i caratteri di <code>s</code> che compaiono anche in <code>t</code>, nell&#x27;ordine in cui stanno in <code>s</code>, ciascuno <strong>una volta sola</strong>. Ad esempio <code>comuni(&quot;mamma&quot;, &quot;dramma&quot;)</code> restituisce <code>&quot;ma&quot;</code>.</p><p><strong>B.</strong> Scrivere una funzione <code>cercaSottostringa(s, t)</code> che restituisce l&#x27;indice di <code>s</code> da cui inizia la prima occorrenza di <code>t</code>, oppure <code>-1</code> se <code>t</code> non compare. Ad esempio <code>cercaSottostringa(&quot;oggi studio tanto&quot;, &quot;studio&quot;)</code> restituisce <code>5</code>.</p><details><summary>Soluzione</summary><p><strong>A.</strong> La ricerca di un carattere in una stringa serve due volte (in <code>t</code> e nel risultato), quindi conviene scriverla come funzione. Il ciclo di <code>contiene</code>, chiamato dentro il ciclo di <code>comuni</code>, è un ciclo annidato.</p><pre><code class="language-js">function contiene(s, c) {
-  for (let j = 0; j &lt; s.length; j++) {
-    if (s[j] == c) {
-      return true;
-    }
+<h1 id="esercitazione-11---0912">Esercitazione 11 - 09/12</h1><p>Argomenti: <strong>ripasso</strong> della seconda parte del corso.</p><ul><li><strong>array associativi</strong> e <strong>metodi</strong></li><li><strong>matrici</strong></li><li><strong>funzioni ricorsive</strong> sugli array</li><li><strong>numeri casuali</strong> e array</li></ul><h2 id="indice-degli-esercizi">Indice degli esercizi</h2><table><thead><tr><th>Esercizio</th><th>Argomento</th></tr></thead><tbody><tr><td><a href="#esercizio-1">Esercizio 1</a></td><td>Array associativi e metodi: un dizionario di frequenza</td></tr><tr><td><a href="#esercizio-2">Esercizio 2</a></td><td>Matrici: somme per riga e posizione del massimo</td></tr><tr><td><a href="#esercizio-3">Esercizio 3</a></td><td>Ricorsione sugli array: <code>conta(v, x, i)</code></td></tr><tr><td><a href="#esercizio-4">Esercizio 4</a></td><td>Numeri casuali e array: dadi ed estrazioni</td></tr></tbody></table><h2 id="esercizio-1">Esercizio 1</h2><p><em>Ripasso:</em> <a href="../esercitazione-10/esercitazione-10-senza-soluzioni.html#recap-1-gli-array-associativi">Esercitazione 10, Recap 1 · Gli array associativi</a> e <a href="../esercitazione-10/esercitazione-10-senza-soluzioni.html#recap-2-i-metodi">Recap 2 · I metodi</a>.</p><p>Un <strong>dizionario di frequenza</strong> tiene il conto di quante volte compare ogni parola. È un oggetto con la chiave <code>parole</code>, un array associativo inizialmente vuoto; le operazioni sul dizionario sono i suoi <strong>metodi</strong>.</p><pre><code class="language-js">let dizionario = {
+  parole: {}
+};</code></pre><p><strong>A.</strong> Aggiungere un metodo <code>aggiungi(parola)</code> che aumenta di 1 il conto di <code>parola</code> (se la parola è nuova, il conto diventa <code>1</code>).</p><p><strong>B.</strong> Aggiungere un metodo <code>leggi(testo)</code> che riceve un testo in minuscolo, con le parole separate da uno spazio, e aggiunge al dizionario tutte le sue parole. Usare <code>split</code> e il metodo <code>aggiungi</code>.</p><p><strong>C.</strong> Aggiungere un metodo <code>iniziaPer(lettera)</code> che restituisce un <strong>array</strong> con tutte le parole del dizionario che iniziano con <code>lettera</code>.</p><p><strong>D.</strong> Aggiungere un metodo <code>piuFrequente()</code> che restituisce la parola che compare più volte (se sono più d&#x27;una, la prima inserita).</p><p>Ad esempio, dopo <code>dizionario.leggi(&quot;il cane corre e il gatto dorme&quot;);</code>:</p><table><thead><tr><th>Espressione</th><th>Risultato atteso</th></tr></thead><tbody><tr><td><code>dizionario.parole[&quot;il&quot;]</code></td><td><code>2</code></td></tr><tr><td><code>dizionario.iniziaPer(&quot;c&quot;)</code></td><td><code>[ &#x27;cane&#x27;, &#x27;corre&#x27; ]</code></td></tr><tr><td><code>dizionario.iniziaPer(&quot;z&quot;)</code></td><td><code>[]</code></td></tr><tr><td><code>dizionario.piuFrequente()</code></td><td><code>&quot;il&quot;</code></td></tr></tbody></table><details><summary>Soluzione</summary><p><strong>Com&#x27;è fatto il dizionario.</strong> Prima di scrivere i metodi conviene guardare cosa contiene l&#x27;oggetto. Ha una chiave <code>parole</code>, che è a sua volta un array associativo (parola → quante volte compare), e man mano che scriviamo i metodi si aggiungono altre chiavi, i cui valori sono <strong>funzioni</strong>:</p><pre><code>dizionario
+├── parole      →  { cane: 2, gatto: 1 }      (dati)
+├── aggiungi    →  una funzione               (metodo)
+├── leggi       →  una funzione               (metodo)
+└── ...</code></pre><p>Dentro un metodo, <code>this</code> significa «l&#x27;oggetto su cui il metodo è stato chiamato», cioè <code>dizionario</code>. Quindi <code>this.parole</code> si legge «la chiave <code>parole</code> <strong>di me stesso</strong>», e <code>this.aggiungi(...)</code> «il metodo <code>aggiungi</code> <strong>di me stesso</strong>». Il nome <code>parole</code> da solo non esiste: è una chiave del dizionario, non una variabile.</p><h3 id="a-aggiungiparola">A · <code>aggiungi(parola)</code></h3><p>Quando arriva una parola ci sono <strong>due casi</strong>:</p><ul><li>la parola <strong>c&#x27;è già</strong> tra le chiavi di <code>parole</code>: il suo conto aumenta di 1;</li><li>la parola è <strong>nuova</strong>: si crea la chiave con conto <code>1</code>.</li></ul><p>Per distinguere i due casi si usa <code>in</code>, che dice se una chiave esiste:</p><pre><code class="language-js">// A.
+dizionario.aggiungi = function (parola) {
+  if (parola in this.parole) {
+    this.parole[parola] = this.parole[parola] + 1;     // c&#x27;è già: +1
+  } else {
+    this.parole[parola] = 1;                           // è nuova: si crea con conto 1
   }
-  return false;
-}
+};
 
-function comuni(s, t) {
-  let risultato = &quot;&quot;;
-  for (let i = 0; i &lt; s.length; i++) {
-    if (contiene(t, s[i]) &amp;&amp; !contiene(risultato, s[i])) {
-      risultato = risultato + s[i];
-    }
-  }
-  return risultato;
-}
-
-console.log(comuni(&quot;mamma&quot;, &quot;dramma&quot;));         // ma
-console.log(comuni(&quot;ciao&quot;, &quot;a tutti&quot;));         // ia</code></pre><p><strong>B.</strong> Il ciclo esterno sceglie la posizione di partenza <code>i</code>, quello interno confronta i caratteri di <code>t</code> uno per uno:</p><pre><code class="language-js">function cercaSottostringa(s, t) {
-  for (let i = 0; i &lt;= s.length - t.length; i++) {
-    let uguali = true;                          // si riparte da true a ogni posizione
-    for (let j = 0; j &lt; t.length; j++) {
-      if (s[i + j] != t[j]) {
-        uguali = false;
-      }
-    }
-    if (uguali) {
-      return i;
-    }
-  }
-  return -1;
-}
-
-console.log(cercaSottostringa(&quot;oggi studio tanto&quot;, &quot;studio&quot;));   // 5
-console.log(cercaSottostringa(&quot;oggi studio tanto&quot;, &quot;gioco&quot;));    // -1
-console.log(cercaSottostringa(&quot;ciao&quot;, &quot;ao&quot;));                    // 2</code></pre><p>Il <code>return -1</code> va <strong>dopo</strong> il ciclo esterno: solo allora tutte le posizioni sono state provate.</p></details><h2 id="esercizio-2">Esercizio 2</h2><p><em>Ripasso:</em> <a href="../esercitazione-5/esercitazione-5-senza-soluzioni.html">Esercitazione 5</a> (funzioni ricorsive).</p><p>Scrivere le funzioni seguenti <strong>in modo ricorsivo, senza cicli</strong>. Il parametro <code>i</code> è la posizione da cui si comincia a guardare l&#x27;array.</p><p><strong>A.</strong> Dire cosa stampa <code>console.log(mistero([3, 8, 1], 0));</code>, scrivendo la sequenza delle chiamate. Che cosa calcola la funzione?</p><pre><code class="language-js">function mistero(v, i) {
-  if (i == v.length) {
-    return 0;
-  }
-  return v[i] + mistero(v, i + 1);
-}</code></pre><p><strong>B.</strong> Scrivere <code>conta(v, x, i)</code> che restituisce quante volte <code>x</code> compare in <code>v</code> dalla posizione <code>i</code> in poi.</p><p><strong>C.</strong> Scrivere <code>massimo(v, i)</code> che restituisce il più grande elemento di <code>v</code> dalla posizione <code>i</code> in poi (l&#x27;array non è vuoto e <code>i &lt; v.length</code>).</p><p><strong>D.</strong> Una stringa è <strong>palindroma</strong> se si legge uguale da sinistra a destra e da destra a sinistra, come <code>&quot;anna&quot;</code> o <code>&quot;radar&quot;</code>. Scrivere una funzione <strong>ricorsiva</strong> <code>palindroma(s, i)</code>, senza cicli, che confronta il carattere in posizione <code>i</code> con quello simmetrico, in posizione <code>s.length - 1 - i</code>, e poi richiama se stessa sulla coppia successiva. Restituisce <code>true</code> se tutte le coppie da <code>i</code> verso il centro sono uguali, <code>false</code> altrimenti. La prima chiamata è <code>palindroma(s, 0)</code>.</p><table><thead><tr><th>Chiamata</th><th>Risultato atteso</th></tr></thead><tbody><tr><td><code>palindroma(&quot;anna&quot;, 0)</code></td><td><code>true</code></td></tr><tr><td><code>palindroma(&quot;radar&quot;, 0)</code></td><td><code>true</code></td></tr><tr><td><code>palindroma(&quot;roma&quot;, 0)</code></td><td><code>false</code></td></tr><tr><td><code>palindroma(&quot;a&quot;, 0)</code></td><td><code>true</code></td></tr></tbody></table><details><summary>Soluzione</summary><p><strong>A.</strong> Stampa <code>12</code>: la funzione calcola la <strong>somma</strong> degli elementi.</p><pre><code>mistero(v, 0) = 3 + mistero(v, 1)
-mistero(v, 1) = 8 + mistero(v, 2)
-mistero(v, 2) = 1 + mistero(v, 3)
-mistero(v, 3) = 0                      caso base</code></pre><pre><code class="language-js">// B.
-function conta(v, x, i) {
-  if (i == v.length) {
-    return 0;
-  }
-  if (v[i] == x) {
-    return 1 + conta(v, x, i + 1);
-  }
-  return conta(v, x, i + 1);
-}
-console.log(conta([2, 5, 2, 2], 2, 0));         // 3
-
-// C.
-function massimo(v, i) {
-  if (i == v.length - 1) {
-    return v[i];                                // un solo elemento rimasto
-  }
-  let altri = massimo(v, i + 1);
-  if (v[i] &gt; altri) {
-    return v[i];
-  }
-  return altri;
-}
-console.log(massimo([3, 8, 1], 0));             // 8
-
-// D.
-function palindroma(s, i) {
-  let j = s.length - 1 - i;                     // posizione simmetrica a i
-  if (i &gt;= j) {
-    return true;                                // non restano coppie da controllare
-  }
-  if (s[i] != s[j]) {
-    return false;
-  }
-  return palindroma(s, i + 1);
-}
-console.log(palindroma(&quot;anna&quot;, 0));             // true
-console.log(palindroma(&quot;radar&quot;, 0));            // true
-console.log(palindroma(&quot;roma&quot;, 0));             // false</code></pre><p>In ogni funzione la chiamata ricorsiva usa <code>i + 1</code>: ci si avvicina al caso base a ogni passo.</p></details><h2 id="esercizio-3">Esercizio 3</h2><p><em>Ripasso:</em> l&#x27;Esercitazione 9 (modificare un array ricevuto da una funzione).</p><p><strong>A.</strong> Eseguite a mano il selection sort su <code>[29, 10, 14, 37, 13]</code>, scrivendo l&#x27;array dopo ogni passo.</p><p><strong>B.</strong> Scrivere una funzione <code>indiceMinimo(v, da)</code> che restituisce l&#x27;<strong>indice</strong> del più piccolo elemento di <code>v</code> dalla posizione <code>da</code> fino alla fine.</p><p><strong>C.</strong> Scrivere una funzione <code>ordinato(v)</code> che restituisce un <strong>nuovo array</strong> con gli elementi di <code>v</code> in ordine crescente, <strong>senza modificare</strong> <code>v</code>. Usare <code>indiceMinimo</code>.</p><p><strong>D.</strong> Usando <code>ordinato</code>, scrivere <code>terzoPiuPiccolo(v)</code> che restituisce il terzo elemento più piccolo di un array con almeno 3 elementi. Ad esempio con <code>[4, 2, 5, 1, 7, 9, 12]</code> restituisce <code>4</code>.</p><details><summary>Soluzione</summary><p><strong>A.</strong></p><table><thead><tr><th>Passo</th><th>Dalla posizione</th><th>Minimo</th><th>Array dopo lo scambio</th></tr></thead><tbody><tr><td>1</td><td><code>0</code></td><td><code>10</code></td><td><code>[10, 29, 14, 37, 13]</code></td></tr><tr><td>2</td><td><code>1</code></td><td><code>13</code></td><td><code>[10, 13, 14, 37, 29]</code></td></tr><tr><td>3</td><td><code>2</code></td><td><code>14</code></td><td><code>[10, 13, 14, 37, 29]</code></td></tr><tr><td>4</td><td><code>3</code></td><td><code>29</code></td><td><code>[10, 13, 14, 29, 37]</code></td></tr></tbody></table><p>Dopo 4 passi anche l&#x27;ultimo elemento è al suo posto: con <code>n</code> elementi bastano <code>n - 1</code> passi.</p><p><strong>B.</strong> È la ricerca del minimo, ma si ricorda <strong>dove</strong> si trova, e si parte dalla posizione <code>da</code>:</p><pre><code class="language-js">function indiceMinimo(v, da) {
-  let minimo = da;
-  for (let i = da + 1; i &lt; v.length; i++) {
-    if (v[i] &lt; v[minimo]) {
-      minimo = i;
-    }
-  }
-  return minimo;
-}
-
-console.log(indiceMinimo([29, 10, 14, 37, 13], 0));   // 1
-console.log(indiceMinimo([29, 10, 14, 37, 13], 2));   // 4</code></pre><p><strong>C.</strong> Per non modificare <code>v</code> si fa prima una <strong>copia</strong> (Esercitazione 8), e si ordina quella:</p><pre><code class="language-js">function copia(v) {
-  let risultato = [];
+console.log(dizionario.parole);                 // {}
+dizionario.aggiungi(&quot;cane&quot;);
+dizionario.aggiungi(&quot;gatto&quot;);
+dizionario.aggiungi(&quot;cane&quot;);
+console.log(dizionario.parole);                 // { cane: 2, gatto: 1 }
+dizionario.parole = {};                         // si riparte da un dizionario vuoto</code></pre><p>Cosa succede a ogni chiamata:</p><table><thead><tr><th>Chiamata</th><th>La parola c&#x27;è già?</th><th><code>parole</code> dopo la chiamata</th></tr></thead><tbody><tr><td><code>aggiungi(&quot;cane&quot;)</code></td><td>no: si crea</td><td><code>{ cane: 1 }</code></td></tr><tr><td><code>aggiungi(&quot;gatto&quot;)</code></td><td>no: si crea</td><td><code>{ cane: 1, gatto: 1 }</code></td></tr><tr><td><code>aggiungi(&quot;cane&quot;)</code></td><td>sì: <code>+ 1</code></td><td><code>{ cane: 2, gatto: 1 }</code></td></tr></tbody></table><p>Errori frequenti:</p><ul><li>scrivere <code>this.parole.parola</code>: dopo il punto il nome è preso <strong>alla lettera</strong>, quindi si cercherebbe una chiave che si chiama proprio <code>&quot;parola&quot;</code>. La parola è nella variabile <code>parola</code>, quindi servono le parentesi quadre: <code>this.parole[parola]</code>;</li><li>scrivere <code>parole</code> senza <code>this</code>: errore, perché non esiste nessuna variabile <code>parole</code>;</li><li>togliere il caso «è nuova»: <code>this.parole[parola] + 1</code> con una chiave che non c&#x27;è fa <code>undefined + 1</code>, cioè <code>NaN</code>.</li></ul><h3 id="b-leggitesto">B · <code>leggi(testo)</code></h3><p>Il problema si divide in <strong>due passi</strong>: prima si passa dal testo a un array di parole, poi si aggiunge al dizionario ogni parola di quell&#x27;array. Il secondo passo non va riscritto: per una parola sola c&#x27;è già <code>aggiungi</code>.</p><p>Il primo passo lo fa <code>split</code>, che spezza una stringa ogni volta che incontra il separatore:</p><pre><code class="language-js">let esempio = &quot;il cane e il gatto&quot;.split(&quot; &quot;);
+console.log(esempio);                           // [ &#x27;il&#x27;, &#x27;cane&#x27;, &#x27;e&#x27;, &#x27;il&#x27;, &#x27;gatto&#x27; ]</code></pre><p>Poi si scorre l&#x27;array e per ogni parola si chiama <code>aggiungi</code>:</p><pre><code class="language-js">// B.
+dizionario.leggi = function (testo) {
+  let v = testo.split(&quot; &quot;);                     // passo 1: dal testo a un array di parole
   for (let i = 0; i &lt; v.length; i++) {
-    risultato[i] = v[i];
+    this.aggiungi(v[i]);                        // passo 2: una parola alla volta
   }
-  return risultato;
-}
-
-function ordinato(v) {
-  let w = copia(v);
-  for (let i = 0; i &lt; w.length - 1; i++) {
-    let m = indiceMinimo(w, i);
-    let temp = w[i];                            // scambio, come nell&#x27;inversione sul posto
-    w[i] = w[m];
-    w[m] = temp;
-  }
-  return w;
-}
-
-let a = [29, 10, 14, 37, 13];
-console.log(ordinato(a));                       // [ 10, 13, 14, 29, 37 ]
-console.log(a);                                 // [ 29, 10, 14, 37, 13 ]: non è cambiato</code></pre><p>Scrivere <code>let w = v;</code> <strong>non</strong> basterebbe: <code>w</code> e <code>v</code> sarebbero lo stesso array, e ordinando <code>w</code> si modificherebbe anche quello di chi chiama.</p><p>Nelle slide del corso la funzione di ordinamento modifica direttamente l&#x27;array che riceve. L&#x27;algoritmo è lo stesso: cambia solo la copia iniziale.</p><p><strong>D.</strong> In un array ordinato il terzo più piccolo sta in posizione <code>2</code>:</p><pre><code class="language-js">function terzoPiuPiccolo(v) {
-  return ordinato(v)[2];
-}
-
-console.log(terzoPiuPiccolo([4, 2, 5, 1, 7, 9, 12]));    // 4</code></pre><p>Se ci sono valori ripetuti, ognuno conta: per <code>[1, 1, 1, 5]</code> il risultato è <code>1</code>. Esiste il metodo predefinito <code>sort</code>, ma attenzione: modifica l&#x27;array e, senza altre indicazioni, confronta gli elementi come <strong>stringhe</strong>, quindi mette <code>10</code> prima di <code>9</code>.</p></details><h2 id="esercizio-4">Esercizio 4</h2><p><em>Ripasso:</em> <a href="../esercitazione-10/esercitazione-10-senza-soluzioni.html#recap-1-gli-array-associativi">Esercitazione 10, Recap 1 · Gli array associativi</a>.</p><p><strong>A.</strong> Scrivere una funzione <code>frequenze(testo)</code> che riceve un testo in minuscolo, con le parole separate da uno spazio, e restituisce un array associativo che a ogni parola associa <strong>quante volte compare</strong>. Si può usare <code>split</code>. Ad esempio <code>frequenze(&quot;il cane e il gatto&quot;)</code> restituisce <code>{ il: 2, cane: 1, e: 1, gatto: 1 }</code>.</p><p><strong>B.</strong> Scrivere <code>piuFrequente(f)</code> che, dato il risultato di <code>frequenze</code>, restituisce la parola che compare più volte (se sono più d&#x27;una, la prima inserita).</p><p><strong>C.</strong> Scrivere <code>raggruppa(testo)</code> che restituisce un array associativo che a ogni <strong>lettera iniziale</strong> associa l&#x27;array delle parole del testo che iniziano con quella lettera, <strong>senza ripetizioni</strong>.</p><details><summary>Soluzione</summary><pre><code class="language-js">// A.
-function frequenze(testo) {
-  let parole = testo.split(&quot; &quot;);
-  let f = {};
-  for (let i = 0; i &lt; parole.length; i++) {
-    if (parole[i] in f) {
-      f[parole[i]]++;
-    } else {
-      f[parole[i]] = 1;
+};</code></pre><p><code>aggiungi</code> non è una funzione «libera»: è una chiave del dizionario. Scrivere solo <code>aggiungi(v[i])</code> darebbe errore, perché non esiste nessuna funzione con quel nome fuori dall&#x27;oggetto. Si scrive <code>this.aggiungi(v[i])</code>: «chiama il <strong>mio</strong> metodo <code>aggiungi</code>».</p><p>Con <code>&quot;il cane e il gatto&quot;</code> <code>leggi</code> fa cinque chiamate: <code>aggiungi(&quot;il&quot;)</code>, <code>aggiungi(&quot;cane&quot;)</code>, <code>aggiungi(&quot;e&quot;)</code>, <code>aggiungi(&quot;il&quot;)</code> (la seconda volta il conto sale a <code>2</code>) e <code>aggiungi(&quot;gatto&quot;)</code>.</p><h3 id="c-iniziaperlettera">C · <code>iniziaPer(lettera)</code></h3><p>Questo metodo <strong>restituisce</strong> un array, quindi assomiglia a una funzione normale. Si procede così:</p><ol><li>si parte da un array vuoto, <code>risultato</code>;</li><li>si guardano tutte le parole del dizionario, una alla volta;</li><li>se la prima lettera della parola è <code>lettera</code>, la si aggiunge a <code>risultato</code>;</li><li>alla fine si restituisce <code>risultato</code>.</li></ol><p>Le parole sono le <strong>chiavi</strong> di <code>this.parole</code>, che è un array associativo: non ci sono posizioni <code>0, 1, 2, ...</code>, quindi non si può usare il <code>for</code> con l&#x27;indice. Si usa <code>for ... in</code>, che a ogni giro assegna a <code>parola</code> <strong>una chiave</strong> (una stringa). La prima lettera di una stringa è <code>parola[0]</code>.</p><pre><code class="language-js">// C.
+dizionario.iniziaPer = function (lettera) {
+  let risultato = [];
+  for (let parola in this.parole) {             // a ogni giro, parola è una chiave
+    if (parola[0] == lettera) {
+      risultato[risultato.length] = parola;     // si aggiunge nella prima posizione libera
     }
   }
-  return f;
-}
-console.log(frequenze(&quot;il cane e il gatto&quot;));   // { il: 2, cane: 1, e: 1, gatto: 1 }
-
-// B.
-function piuFrequente(f) {
+  return risultato;                             // fuori dal ciclo: dopo aver guardato tutte le parole
+};</code></pre><p>Con <code>parole</code> uguale a <code>{ il: 2, cane: 1, corre: 1, e: 1, gatto: 1, dorme: 1 }</code> e <code>lettera</code> uguale a <code>&quot;c&quot;</code>, il ciclo guarda <code>il</code> (no), <code>cane</code> (sì), <code>corre</code> (sì), <code>e</code> (no), <code>gatto</code> (no), <code>dorme</code> (no), e restituisce <code>[ &#x27;cane&#x27;, &#x27;corre&#x27; ]</code>. Se nessuna parola inizia per la lettera, <code>risultato</code> resta vuoto e si restituisce <code>[]</code>.</p><p>Attenzione al <code>return</code>: se fosse <strong>dentro</strong> il ciclo, la funzione terminerebbe alla prima parola. Va <strong>dopo</strong> il ciclo.</p><p>Questo schema si chiama <strong>filtro</strong>: si parte da molti elementi e se ne trasportano in un array nuovo solo quelli che rispettano una condizione. È lo stesso schema che si usa sugli array, solo che qui si scorrono le chiavi.</p><h3 id="d-piufrequente">D · <code>piuFrequente()</code></h3><p>È la <strong>ricerca del massimo</strong>, ma sui <strong>valori</strong> (i conti) e ricordando anche <strong>a quale chiave</strong> appartengono. Servono due variabili: <code>volte</code>, il conto più alto trovato finora, e <code>migliore</code>, la parola a cui appartiene. A ogni parola si confronta il suo conto con <code>volte</code>: se è più alto si aggiornano <strong>entrambe</strong>.</p><pre><code class="language-js">// D.
+dizionario.piuFrequente = function () {
   let migliore = &quot;&quot;;
-  let volte = 0;
-  for (let parola in f) {
-    if (f[parola] &gt; volte) {
+  let volte = 0;                                // ogni conto è almeno 1: sarà sicuramente superato
+  for (let parola in this.parole) {
+    if (this.parole[parola] &gt; volte) {
       migliore = parola;
-      volte = f[parola];
+      volte = this.parole[parola];
     }
   }
   return migliore;
-}
-console.log(piuFrequente(frequenze(&quot;il cane e il gatto&quot;)));      // il
-
-// C.
-function raggruppa(testo) {
-  let f = frequenze(testo);                     // le chiavi sono le parole, senza ripetizioni
-  let gruppi = {};
-  for (let parola in f) {
-    let iniziale = parola[0];
-    if (!(iniziale in gruppi)) {
-      gruppi[iniziale] = [];
-    }
-    gruppi[iniziale][gruppi[iniziale].length] = parola;
-  }
-  return gruppi;
-}
-console.log(raggruppa(&quot;il cane corre e il gatto&quot;));
-// { i: [ &#x27;il&#x27; ], c: [ &#x27;cane&#x27;, &#x27;corre&#x27; ], e: [ &#x27;e&#x27; ], g: [ &#x27;gatto&#x27; ] }</code></pre><p>Le chiavi di un array associativo non si ripetono: in C basta scorrere le chiavi di <code>frequenze</code> per non avere doppioni.</p></details><h2 id="esercizio-5">Esercizio 5</h2><p><em>Ripasso:</em> <a href="../esercitazione-10/esercitazione-10-senza-soluzioni.html#recap-1-gli-array-associativi">Esercitazione 10, Recap 1 · Gli array associativi</a> (dot notation) ed <a href="../esercitazione-7/esercitazione-7-senza-soluzioni.html">Esercitazione 7</a> (ricerca del massimo).</p><p>Ogni studente è un array associativo con le chiavi <code>nome</code> e un array <code>voti</code>:</p><pre><code class="language-js">let studenti = [
-  { nome: &quot;Anna&quot;, voti: [28, 30, 27] },
-  { nome: &quot;Luca&quot;, voti: [24, 26] },
-  { nome: &quot;Sara&quot;, voti: [30, 29, 30, 28] }
-];</code></pre><p><strong>A.</strong> Scrivere <code>media(s)</code> che restituisce la media dei voti dello studente <code>s</code>.</p><p><strong>B.</strong> Scrivere <code>migliore(studenti)</code> che restituisce <strong>il nome</strong> dello studente con la media più alta.</p><p><strong>C.</strong> Scrivere <code>conVoto(studenti, v)</code> che restituisce un <strong>array con i nomi</strong> degli studenti che hanno preso almeno una volta il voto <code>v</code>.</p><p><strong>D.</strong> Scrivere <code>registro(studenti)</code> che restituisce un array associativo che a ogni <strong>nome</strong> associa la <strong>media</strong> dei voti.</p><details><summary>Soluzione</summary><p><strong>A.</strong> Somma e divisione per il numero di voti:</p><pre><code class="language-js">function media(s) {
-  let somma = 0;
-  for (let i = 0; i &lt; s.voti.length; i++) {
-    somma = somma + s.voti[i];
-  }
-  return somma / s.voti.length;
-}
-
-console.log(media(studenti[0]));                // 28.333333333333332</code></pre><p><strong>B.</strong> Ricerca del massimo: si tiene l&#x27;<strong>indice</strong> (o lo studente) migliore trovato finora, e si confrontano le medie:</p><pre><code class="language-js">function migliore(studenti) {
-  let m = studenti[0];
-  for (let i = 1; i &lt; studenti.length; i++) {
-    if (media(studenti[i]) &gt; media(m)) {
-      m = studenti[i];
-    }
-  }
-  return m.nome;
-}
-
-console.log(migliore(studenti));                // Sara</code></pre><p><strong>C.</strong> Due cicli annidati, uno sugli studenti e uno sui loro voti; appena si trova il voto, si aggiunge il nome e si passa allo studente successivo:</p><pre><code class="language-js">function conVoto(studenti, v) {
+};</code></pre><p>Il confronto è con <code>&gt;</code> e non con <code>&gt;=</code>: a parità di conto la parola già trovata <strong>non viene sostituita</strong>, quindi vince la prima inserita, come chiede il testo.</p><h3 id="provarlo">Provarlo</h3><pre><code class="language-js">dizionario.leggi(&quot;il cane corre e il gatto dorme&quot;);
+console.log(dizionario.parole[&quot;il&quot;]);           // 2
+console.log(dizionario.iniziaPer(&quot;c&quot;));         // [ &#x27;cane&#x27;, &#x27;corre&#x27; ]
+console.log(dizionario.iniziaPer(&quot;z&quot;));         // []
+console.log(dizionario.piuFrequente());         // il</code></pre><h3 id="cosa-modificano-e-cosa-restituiscono">Cosa modificano e cosa restituiscono</h3><p><code>aggiungi</code> e <code>leggi</code> <strong>modificano</strong> il dizionario e non restituiscono nulla; <code>iniziaPer</code> e <code>piuFrequente</code> lo leggono soltanto e <strong>restituiscono</strong> un risultato. Una funzione senza <code>return</code> restituisce <code>undefined</code>: per questo <code>console.log(dizionario.aggiungi(&quot;cane&quot;))</code> stamperebbe <code>undefined</code>. Non è un errore: <code>aggiungi</code> fa il suo lavoro, ma non ha niente da restituire.</p><h3 id="con-o-senza-parentesi">Con o senza parentesi</h3><p><code>dizionario.aggiungi</code>, <strong>senza</strong> parentesi, è soltanto il <strong>contenuto</strong> della chiave: la console scrive che lì c&#x27;è una funzione, ma non la esegue. <code>dizionario.aggiungi(&quot;cane&quot;)</code>, <strong>con</strong> le parentesi, la <strong>esegue</strong>. È la stessa differenza che c&#x27;è tra <code>pippo</code> e <code>pippo()</code> per una funzione normale. Per un cassetto: <code>dizionario.aggiungi</code> è aprirlo e guardare cosa c&#x27;è dentro, <code>dizionario.aggiungi(&quot;cane&quot;)</code> è tirare fuori la funzione e farle fare quello che c&#x27;è scritto. Per lo stesso motivo, se si stampa tutto il dizionario i metodi compaiono accanto a <code>parole</code>, come funzioni.</p></details><h2 id="esercizio-2">Esercizio 2</h2><p><em>Ripasso:</em> <a href="../esercitazione-9/esercitazione-9-senza-soluzioni.html#recap-3-le-matrici">Esercitazione 9, Recap 3 · Le matrici</a>.</p><p>Una matrice contiene i punti fatti da alcune squadre: ogni <strong>riga</strong> è una squadra, ogni <strong>colonna</strong> una partita.</p><pre><code class="language-js">let punti = [
+  [3, 1, 0, 3],
+  [1, 1, 3, 3],
+  [0, 3, 1, 0]
+];</code></pre><p><strong>A.</strong> Scrivere una funzione <code>totali(m)</code> che restituisce un <strong>array</strong> con la somma di ogni riga. Con <code>punti</code> restituisce <code>[ 7, 8, 4 ]</code>.</p><p><strong>B.</strong> Usando <code>totali</code>, scrivere <code>vincitrice(m)</code> che restituisce l&#x27;<strong>indice</strong> della riga con la somma più alta. Con <code>punti</code> restituisce <code>1</code>.</p><p><strong>C.</strong> Scrivere <code>posizioni(m, x)</code> che restituisce un array con tutte le posizioni in cui compare <code>x</code>, ciascuna scritta come array <code>[riga, colonna]</code>. Ad esempio <code>posizioni(punti, 0)</code> restituisce <code>[ [ 0, 2 ], [ 2, 0 ], [ 2, 3 ] ]</code>.</p><details><summary>Soluzione</summary><p><strong>Come si legge la matrice.</strong> <code>punti</code> è un array di tre righe, e ogni riga è un array di quattro numeri. Quindi <code>punti.length</code> è <code>3</code> (le squadre), <code>punti[0].length</code> è <code>4</code> (le partite), <code>punti[1]</code> è la riga della squadra 1, cioè <code>[ 1, 1, 3, 3 ]</code>, e <code>punti[1][2]</code> è <code>3</code>: i punti della squadra 1 nella partita 2.</p><h3 id="a-totalim">A · <code>totali(m)</code></h3><p>Per ogni squadra (cioè per ogni <strong>riga</strong>) bisogna sommare tutti i suoi punti (cioè tutte le <strong>colonne</strong> di quella riga), e mettere la somma nell&#x27;array risultato. Serve quindi un ciclo <strong>dentro</strong> un altro:</p><ul><li>il ciclo esterno, su <code>i</code>, sceglie la riga;</li><li>il ciclo interno, su <code>j</code>, scorre le colonne di quella riga e accumula la somma.</li></ul><p>Ad esempio per la riga <code>0</code>, che è <code>[ 3, 1, 0, 3 ]</code>:</p><table><thead><tr><th><code>j</code></th><th><code>m[0][j]</code></th><th><code>somma</code> dopo</th></tr></thead><tbody><tr><td>(inizio)</td><td></td><td><code>0</code></td></tr><tr><td><code>0</code></td><td><code>3</code></td><td><code>3</code></td></tr><tr><td><code>1</code></td><td><code>1</code></td><td><code>4</code></td></tr><tr><td><code>2</code></td><td><code>0</code></td><td><code>4</code></td></tr><tr><td><code>3</code></td><td><code>3</code></td><td><code>7</code></td></tr></tbody></table><p>Finite le colonne, <code>7</code> è il totale della squadra 0 e si mette in <code>risultato[0]</code>. Poi si passa alla riga 1, e si riparte da <code>somma = 0</code>.</p><pre><code class="language-js">// A.
+function totali(m) {
   let risultato = [];
-  for (let i = 0; i &lt; studenti.length; i++) {
-    let trovato = false;
-    for (let j = 0; j &lt; studenti[i].voti.length; j++) {
-      if (studenti[i].voti[j] == v) {
-        trovato = true;
-      }
+  for (let i = 0; i &lt; m.length; i++) {          // per ogni riga (squadra)
+    let somma = 0;                              // si riparte da 0 a ogni riga
+    for (let j = 0; j &lt; m[i].length; j++) {     // per ogni colonna di quella riga
+      somma = somma + m[i][j];
     }
-    if (trovato) {
-      risultato[risultato.length] = studenti[i].nome;
+    risultato[i] = somma;                       // il totale della riga i va in posizione i
+  }
+  return risultato;
+}
+
+console.log(totali(punti));                     // [ 7, 8, 4 ]</code></pre><p>Tre punti su cui si sbaglia spesso:</p><ul><li><code>let somma = 0;</code> sta <strong>dentro</strong> il ciclo esterno, prima di quello interno. Se fosse fuori, la somma non verrebbe azzerata e i totali sarebbero cumulativi: <code>[ 7, 15, 19 ]</code>;</li><li>il limite del ciclo interno è <code>m[i].length</code>, la lunghezza della <strong>riga</strong>, non <code>m.length</code>, che è il numero di righe;</li><li>la somma va nel risultato <strong>dopo</strong> il ciclo interno, quando la riga è finita.</li></ul><p><strong>Altri due modi di scriverla.</strong> Il risultato è lo stesso, cambia il modo di costruirlo.</p><p><em>Nella prima posizione libera.</em> Invece di <code>risultato[i]</code> si scrive in <code>risultato[risultato.length]</code>: all&#x27;inizio l&#x27;array è vuoto, quindi la lunghezza è <code>0</code> e si scrive in posizione <code>0</code>; poi la lunghezza è <code>1</code>, e si scrive in posizione <code>1</code>; e così via. Si scrive sempre nella prima posizione libera, e l&#x27;array cresce di uno a ogni riga.</p><p><em>Scomponendo il problema.</em> La somma di <strong>un</strong> array di numeri è una funzione che si è già scritta molte volte. Ogni riga di una matrice è un array: basta chiamare quella funzione su ogni riga, e il ciclo annidato sparisce dalla funzione principale:</p><pre><code class="language-js">function sommaArray(v) {
+  let s = 0;
+  for (let i = 0; i &lt; v.length; i++) {
+    s = s + v[i];
+  }
+  return s;
+}
+
+function totaliBis(m) {
+  let risultato = [];
+  for (let i = 0; i &lt; m.length; i++) {
+    risultato[i] = sommaArray(m[i]);            // m[i] è una riga, cioè un array
+  }
+  return risultato;
+}
+
+console.log(totaliBis(punti));                  // [ 7, 8, 4 ]</code></pre><p>I cicli annidati ci sono ancora (uno è dentro <code>sommaArray</code>), ma ogni funzione fa una cosa sola, ed è più facile da leggere e da controllare. Quando un problema è difficile, vale la pena chiedersi se contiene un problema più piccolo che si sa già risolvere.</p><h3 id="b-vincitricem">B · <code>vincitrice(m)</code></h3><p>Il testo dice «usando <code>totali</code>». Una volta ottenuto l&#x27;array dei totali, <code>[ 7, 8, 4 ]</code>, il problema è diventato un altro, <strong>già visto</strong>: trovare la <strong>posizione</strong> del massimo di un array. La squadra vincitrice è quella che sta in quella posizione.</p><p>Per trovare il massimo si scorre l&#x27;array tenendo a mente due cose: il <strong>massimo trovato finora</strong> e <strong>dove</strong> si trova. Quando si incontra un valore più grande, si aggiornano entrambi. Il valore serve per confrontare con i totali successivi; la posizione serve perché non si chiede <em>quanti</em> punti ha fatto la vincitrice, ma <em>chi</em> è.</p><p>Le due variabili vanno inizializzate con un valore <strong>fuori dall&#x27;insieme dei possibili risultati</strong>, che di sicuro verrà superato al primo confronto: un totale di punti non può essere negativo, quindi <code>-1</code> va bene. Si usa <code>-1</code> anche per la posizione, perché non è nessuna delle posizioni valide <code>0, 1, 2</code>.</p><pre><code class="language-js">// B.
+function vincitrice(m) {
+  let punteggi = totali(m);                     // [ 7, 8, 4 ]
+  let massimo = -1;
+  let posizione = -1;
+  for (let i = 0; i &lt; punteggi.length; i++) {
+    if (punteggi[i] &gt; massimo) {
+      massimo = punteggi[i];                    // si ricorda il valore
+      posizione = i;                            // e dove si trova
+    }
+  }
+  return posizione;
+}
+
+console.log(vincitrice(punti));                 // 1</code></pre><p>Con <code>punteggi</code> uguale a <code>[ 7, 8, 4 ]</code>:</p><table><thead><tr><th><code>i</code></th><th><code>punteggi[i]</code></th><th>È maggiore di <code>massimo</code>?</th><th><code>massimo</code> dopo</th><th><code>posizione</code> dopo</th></tr></thead><tbody><tr><td>(inizio)</td><td></td><td></td><td><code>-1</code></td><td><code>-1</code></td></tr><tr><td><code>0</code></td><td><code>7</code></td><td>sì</td><td><code>7</code></td><td><code>0</code></td></tr><tr><td><code>1</code></td><td><code>8</code></td><td>sì</td><td><code>8</code></td><td><code>1</code></td></tr><tr><td><code>2</code></td><td><code>4</code></td><td>no</td><td><code>8</code></td><td><code>1</code></td></tr></tbody></table><p>Si restituisce <code>1</code>: la squadra in posizione 1, che ha fatto 8 punti.</p><p>Il valore <code>-1</code> funziona <strong>perché</strong> i totali sono <code>&gt;= 0</code>. Se i valori potessero essere negativi, <code>-1</code> potrebbe già essere più grande di tutti e il risultato sarebbe sbagliato. In quel caso si parte dal <strong>primo elemento</strong>: <code>massimo = punteggi[0]</code>, <code>posizione = 0</code>, e il ciclo comincia da <code>i = 1</code>.</p><h3 id="c-posizionim-x">C · <code>posizioni(m, x)</code></h3><p>Bisogna guardare <strong>tutti</strong> gli elementi della matrice, quindi due cicli annidati (righe e colonne). Quando <code>m[i][j]</code> è uguale a <code>x</code> si memorizza la posizione, cioè la coppia <code>[i, j]</code>, che è a sua volta un array. Il risultato è quindi un <strong>array di array</strong>: una matrice, con una riga per ogni occorrenza trovata.</p><pre><code class="language-js">// C.
+function posizioni(m, x) {
+  let risultato = [];
+  for (let i = 0; i &lt; m.length; i++) {
+    for (let j = 0; j &lt; m[i].length; j++) {
+      if (m[i][j] == x) {
+        risultato[risultato.length] = [i, j];   // si aggiunge la coppia riga-colonna
+      }
     }
   }
   return risultato;
 }
 
-console.log(conVoto(studenti, 30));             // [ &#x27;Anna&#x27;, &#x27;Sara&#x27; ]</code></pre><p>Il nome si aggiunge <strong>una volta sola</strong>, fuori dal ciclo interno: Sara ha preso <code>30</code> due volte e non deve comparire due volte.</p><p><strong>D.</strong> Il nome dello studente diventa la <strong>chiave</strong>:</p><pre><code class="language-js">function registro(studenti) {
-  let r = {};
-  for (let i = 0; i &lt; studenti.length; i++) {
-    r[studenti[i].nome] = media(studenti[i]);
+console.log(posizioni(punti, 0));               // [ [ 0, 2 ], [ 2, 0 ], [ 2, 3 ] ]</code></pre><p>Lo <code>0</code> compare in riga 0 colonna 2, in riga 2 colonna 0 e in riga 2 colonna 3. Se <code>x</code> non compare mai, nessuna coppia viene aggiunta e si restituisce <code>[]</code>.</p></details><h2 id="esercizio-3">Esercizio 3</h2><p><em>Ripasso:</em> <a href="../esercitazione-5/esercitazione-5-senza-soluzioni.html">Esercitazione 5</a> (funzioni ricorsive).</p><p><strong>A.</strong> Scrivere una funzione <strong>ricorsiva</strong> <code>conta(v, x, i)</code>, senza cicli, che restituisce quante volte <code>x</code> compare in <code>v</code> dalla posizione <code>i</code> in poi. La prima chiamata è <code>conta(v, x, 0)</code>.</p><table><thead><tr><th>Chiamata</th><th>Risultato atteso</th></tr></thead><tbody><tr><td><code>conta([2, 5, 2, 2], 2, 0)</code></td><td><code>3</code></td></tr><tr><td><code>conta([2, 5, 2, 2], 2, 3)</code></td><td><code>1</code></td></tr><tr><td><code>conta([2, 5, 2, 2], 7, 0)</code></td><td><code>0</code></td></tr></tbody></table><p><strong>B.</strong> Scrivere la sequenza delle chiamate di <code>conta([4, 1, 4], 4, 0)</code>.</p><details><summary>Soluzione</summary><h3 id="a-contav-x-i">A · <code>conta(v, x, i)</code></h3><p><strong>Prima, la versione con un ciclo.</strong> È un problema che si sa già risolvere: si parte dalla posizione <code>i</code>, si scorre fino alla fine e si conta quante volte si trova <code>x</code>.</p><pre><code class="language-js">function contaIterativa(v, x, i) {
+  let quante = 0;
+  for (let j = i; j &lt; v.length; j++) {          // si parte dalla posizione i
+    if (v[j] == x) {
+      quante++;
+    }
   }
-  return r;
+  return quante;
 }
 
-console.log(registro(studenti));
-// { Anna: 28.333333333333332, Luca: 25, Sara: 29.25 }</code></pre></details>
+let w = [0, 3, 3, 0, 3, 3, 0, 3, 3];
+console.log(contaIterativa(w, 3, 4));           // 4: i tre dalla posizione 4 in poi
+console.log(contaIterativa(w, 3, 0));           // 6: tutti i tre</code></pre><p><strong>Ora la versione ricorsiva.</strong> Il testo vieta i cicli: la ripetizione la fa la funzione che <strong>richiama se stessa</strong>. Per scrivere una funzione ricorsiva si risponde a tre domande.</p><p><strong>1. Qual è il caso più semplice, in cui si risponde subito?</strong> È quello in cui non c&#x27;è più niente da guardare: <code>i</code> ha raggiunto <code>v.length</code>, cioè è finito l&#x27;array. Nella versione con il ciclo è il momento in cui si esce dal <code>for</code>. Quanti <code>x</code> ci sono in una parte di array vuota? <code>0</code>. Questo è il <strong>caso base</strong>, e il <code>0</code> è anche l&#x27;elemento neutro dell&#x27;addizione: sommato al resto non cambia niente.</p><p><strong>2. Cosa si fa con l&#x27;elemento in posizione <code>i</code>?</strong> Lo si guarda: se è uguale a <code>x</code> si è trovata <strong>un&#x27;occorrenza</strong> (<code>1</code>), altrimenti no (<code>0</code>).</p><p><strong>3. Come si usa la ricorsione per il resto?</strong> Gli elementi dalla posizione <code>i + 1</code> in poi sono lo stesso problema, ma più piccolo: <code>conta(v, x, i + 1)</code> dà già la risposta, come se qualcun altro avesse fatto il lavoro. Basta <strong>sommarla</strong> a quello che si è trovato nella posizione <code>i</code>.</p><p>In formula: <code>conta(v, x, i)</code> è <code>(1 se v[i] è x, altrimenti 0) + conta(v, x, i + 1)</code>. Messo insieme:</p><pre><code class="language-js">function conta(v, x, i) {
+  if (i == v.length) {
+    return 0;                                   // caso base: non c&#x27;è più niente da guardare
+  }
+  if (v[i] == x) {
+    return 1 + conta(v, x, i + 1);              // trovato: 1, più quanti ce ne sono dopo
+  }
+  return conta(v, x, i + 1);                    // non trovato: 0, più quanti ce ne sono dopo
+}
+
+console.log(conta([2, 5, 2, 2], 2, 0));         // 3
+console.log(conta([2, 5, 2, 2], 2, 3));         // 1
+console.log(conta([2, 5, 2, 2], 7, 0));         // 0
+
+console.log(conta(w, 3, 4));                    // 4: come la versione con il ciclo
+console.log(conta(w, 3, 0));                    // 6</code></pre><p>In <strong>tutti</strong> e due i casi la chiamata ricorsiva usa <code>i + 1</code>: la posizione <code>i</code> è già stata controllata, e a ogni passo ci si avvicina al caso base. Errori frequenti:</p><ul><li>scrivere <code>conta(v, x, i)</code> invece di <code>i + 1</code>: la funzione richiama se stessa con gli stessi argomenti, all&#x27;infinito, e il programma si ferma con un errore di troppe chiamate;</li><li>dimenticare il caso base: quando <code>i</code> supera la fine dell&#x27;array si continuerebbe a leggere <code>v[i]</code>, che è <code>undefined</code>, senza mai fermarsi;</li><li>dimenticare il <code>return</code> davanti alla chiamata ricorsiva: la funzione calcola il risultato ma non lo restituisce, e chi la chiama riceve <code>undefined</code>.</li></ul><p><strong>Cosa succede dentro.</strong> Con <code>conta(w, 3, 0)</code> la funzione non può rispondere subito: per sapere il risultato ha bisogno del risultato della chiamata successiva, e così via, finché non si arriva al caso base. Le chiamate si <strong>impilano</strong>, e solo quando la pila arriva in fondo si possono fare le somme, risalendo:</p><pre><code>conta(w, 3, 0) = 0 + conta(w, 3, 1)             w[0] è 0: non è 3
+conta(w, 3, 1) = 1 + conta(w, 3, 2)             w[1] è 3
+conta(w, 3, 2) = 1 + conta(w, 3, 3)             w[2] è 3
+conta(w, 3, 3) = 0 + conta(w, 3, 4)             w[3] è 0
+   ...
+conta(w, 3, 9) = 0                              i == w.length: caso base</code></pre><p>Il caso base risponde <code>0</code>, e a quel punto tutte le chiamate in attesa si completano una dopo l&#x27;altra: <code>0 + 1 + 1 + 0 + 1 + 1 + 0 + 1 + 1 + 0 = 6</code>.</p><h3 id="b-la-sequenza-delle-chiamate-di-conta4-1-4-4-0">B · La sequenza delle chiamate di <code>conta([4, 1, 4], 4, 0)</code></h3><p>Nelle chiamate si scrive <code>v</code> per l&#x27;array <code>[4, 1, 4]</code>. Prima si <strong>scende</strong>, scrivendo cosa fa ogni chiamata:</p><pre><code>conta(v, 4, 0)  →  v[0] è 4: è uguale   →  1 + conta(v, 4, 1)
+conta(v, 4, 1)  →  v[1] è 1: è diverso  →      conta(v, 4, 2)
+conta(v, 4, 2)  →  v[2] è 4: è uguale   →  1 + conta(v, 4, 3)
+conta(v, 4, 3)  →  i == v.length        →  0                    caso base</code></pre><p>Poi si <strong>risale</strong>, sostituendo i risultati dal basso verso l&#x27;alto:</p><pre><code>conta(v, 4, 3) = 0
+conta(v, 4, 2) = 1 + 0 = 1
+conta(v, 4, 1) = 1                                   (restituisce quello di sotto, senza aggiungere)
+conta(v, 4, 0) = 1 + 1 = 2</code></pre><p>Il risultato è <code>2</code>: il <code>4</code> compare due volte.</p></details><h2 id="esercizio-4">Esercizio 4</h2><p><em>Ripasso:</em> <a href="../esercitazione-4/esercitazione-4-senza-soluzioni.html">Esercitazione 4</a> (numeri casuali) e <a href="#esercizio-3">Esercizio 3</a> (la funzione <code>conta</code>).</p><p><strong>A.</strong> Scrivere una funzione <code>lanci(n)</code> che restituisce un array con i risultati di <code>n</code> lanci di un dado a 6 facce.</p><p><strong>B.</strong> Scrivere una funzione <code>quantiPerFaccia(v)</code> che riceve l&#x27;array dei lanci e restituisce un <strong>array associativo</strong> che a ogni faccia, da <code>1</code> a <code>6</code>, associa quante volte è uscita (anche <code>0</code>). Usare <code>conta</code>. Ad esempio <code>quantiPerFaccia([3, 1, 3, 6])</code> restituisce <code>{ 1: 1, 2: 0, 3: 2, 4: 0, 5: 0, 6: 1 }</code>.</p><p><strong>C.</strong> Scrivere una funzione <code>estrazione(k, n)</code> che restituisce un array di <code>k</code> numeri casuali compresi tra <code>1</code> e <code>n</code>, <strong>tutti diversi</strong> tra loro (con <code>k &lt;= n</code>), come nell&#x27;estrazione del lotto: <code>estrazione(5, 90)</code>.</p><details><summary>Soluzione</summary><p><strong>Un numero casuale tra 1 e 6.</strong> <code>Math.random()</code> dà un numero decimale in <code>[0, 1)</code> (lo <code>0</code> può uscire, l&#x27;<code>1</code> no). Per ottenere un dado si procede in tre mosse:</p><table><thead><tr><th>Espressione</th><th>Valori possibili</th></tr></thead><tbody><tr><td><code>Math.random()</code></td><td>decimale da <code>0</code> incluso a <code>1</code> escluso</td></tr><tr><td><code>Math.random() * 6</code></td><td>decimale da <code>0</code> incluso a <code>6</code> escluso</td></tr><tr><td><code>Math.floor(Math.random() * 6)</code></td><td>intero: <code>0, 1, 2, 3, 4, 5</code></td></tr><tr><td><code>Math.floor(Math.random() * 6) + 1</code></td><td>intero: <code>1, 2, 3, 4, 5, 6</code></td></tr></tbody></table><h3 id="a-lancin">A · <code>lanci(n)</code></h3><p>Si parte da un array vuoto e si ripete <code>n</code> volte la stessa cosa: si simula un lancio e lo si mette nell&#x27;array. Il numero casuale va generato <strong>dentro</strong> il ciclo: a ogni giro c&#x27;è un lancio nuovo. Se fosse generato prima, tutti i lanci sarebbero uguali.</p><pre><code class="language-js">// A.
+function lanci(n) {
+  let v = [];
+  for (let i = 0; i &lt; n; i++) {
+    v[i] = Math.floor(Math.random() * 6) + 1;   // un lancio nuovo a ogni giro
+  }
+  return v;
+}</code></pre><h3 id="b-quantiperfacciav">B · <code>quantiPerFaccia(v)</code></h3><p>Per ogni faccia, da <code>1</code> a <code>6</code>, bisogna sapere quante volte compare in <code>v</code>: è proprio quello che fa <code>conta</code>. Dato che si vuole contare su <strong>tutto</strong> l&#x27;array, la posizione da cui partire è <code>0</code>: <code>conta(v, faccia, 0)</code>.</p><p>Il risultato è un array associativo: la <strong>chiave</strong> è la faccia, il <strong>valore</strong> è quante volte è uscita. Si usa un ciclo sulle facce, e a ogni giro si scrive una chiave nuova:</p><pre><code class="language-js">// B.
+function quantiPerFaccia(v) {
+  let q = {};
+  for (let faccia = 1; faccia &lt;= 6; faccia++) {
+    q[faccia] = conta(v, faccia, 0);            // la faccia è la chiave, il conteggio è il valore
+  }
+  return q;
+}
+
+console.log(quantiPerFaccia([3, 1, 3, 6]));     // { &#x27;1&#x27;: 1, &#x27;2&#x27;: 0, &#x27;3&#x27;: 2, &#x27;4&#x27;: 0, &#x27;5&#x27;: 0, &#x27;6&#x27;: 1 }</code></pre><p>Con <code>[3, 1, 3, 6]</code>: la faccia <code>1</code> compare 1 volta, la <code>2</code> mai, la <code>3</code> due volte, la <code>4</code> e la <code>5</code> mai, la <code>6</code> una volta. Le facce mai uscite compaiono comunque, con il valore <code>0</code>, perché il ciclo le visita tutte e <code>conta</code> restituisce <code>0</code>. Se la faccia fosse la posizione di un array, bisognerebbe scrivere <code>faccia - 1</code> (le posizioni partono da <code>0</code>): con una chiave questo problema non c&#x27;è.</p><p>In console le chiavi appaiono tra apici, <code>&#x27;1&#x27;</code>: in un array associativo le chiavi sono sempre stringhe, anche quando si scrivono come numeri. Un controllo utile: la <strong>somma</strong> dei sei valori deve essere <code>n</code>, il numero di lanci.</p><h3 id="c-estrazionek-n">C · <code>estrazione(k, n)</code></h3><p>Si vogliono <code>k</code> numeri tra <code>1</code> e <code>n</code> <strong>tutti diversi</strong>. L&#x27;idea è come quella di un&#x27;estrazione vera:</p><ol><li>si estrae un numero casuale tra <code>1</code> e <code>n</code>;</li><li>se <strong>non è ancora uscito</strong>, lo si aggiunge all&#x27;array;</li><li>se è <strong>già uscito</strong>, lo si scarta e si estrae di nuovo;</li><li>si va avanti finché l&#x27;array contiene <code>k</code> numeri.</li></ol><p>Per sapere se un numero è già nell&#x27;array si usa <code>conta</code>: se <code>conta(v, numero, 0)</code> vale <code>0</code>, il numero non c&#x27;è ancora.</p><p>Non si sa in anticipo <strong>quante estrazioni</strong> serviranno, perché ogni tanto un numero verrà scartato. Quindi non va bene un <code>for</code> che si ripete <code>k</code> volte (con i numeri scartati, l&#x27;array finirebbe con meno di <code>k</code> elementi). Si usa un <code>while</code>, con la condizione «finché l&#x27;array non è pieno»:</p><pre><code class="language-js">// C.
+function estrazione(k, n) {
+  let v = [];
+  while (v.length &lt; k) {                        // finché non ci sono k numeri
+    let numero = Math.floor(Math.random() * n) + 1;
+    if (conta(v, numero, 0) == 0) {             // non è ancora uscito
+      v[v.length] = numero;                     // si aggiunge nella prima posizione libera
+    }                                           // se è già uscito: non si fa niente e si riprova
+  }
+  return v;
+}</code></pre><p>Un esempio con <code>k = 3</code> e <code>n = 5</code>: esce <code>4</code> (non c&#x27;è, si aggiunge), esce <code>2</code> (si aggiunge), esce di nuovo <code>4</code> (c&#x27;è già, si scarta), esce <code>5</code> (si aggiunge). L&#x27;array ha 3 numeri, <code>[ 4, 2, 5 ]</code>, e il ciclo termina dopo quattro estrazioni.</p><p>Se <code>k</code> fosse maggiore di <code>n</code>, ad esempio 6 numeri diversi tra 1 e 5, il ciclo <strong>non terminerebbe mai</strong>: non esistono 6 numeri diversi in quell&#x27;intervallo. Per questo il testo chiede <code>k &lt;= n</code>.</p><h3 id="provare-le-funzioni">Provare le funzioni</h3><pre><code class="language-js">let v = lanci(10);
+console.log(v);                                 // cambia a ogni esecuzione
+console.log(quantiPerFaccia(v));                // la somma dei 6 valori è 10
+console.log(estrazione(5, 90));                 // 5 numeri diversi tra 1 e 90</code></pre><p>I risultati cambiano a ogni esecuzione, perché i numeri sono casuali: eseguite il programma più volte, e controllate ogni volta che i conteggi sommino a <code>10</code> e che i numeri estratti siano tutti diversi.</p></details>
 <footer>
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license">
 <img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="CC BY-NC-SA 4.0">
