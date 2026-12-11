@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulazione secondo compitino - 11/12 - Slides</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font-family: "Avenir Next", "Segoe UI", Arial, sans-serif; background:
+radial-gradient(circle at top left, #f4ead8 0%, #efe3d0 28%, #d9d7dd 58%, #bcc9d1 100%);
+color: #17212b; }
+.deck { position: relative; width: 100vw; height: 100vh; }
+.slide { display: none; width: 100vw; height: 100vh; padding: 40px; }
+.slide.active { display: block; }
+.slide:focus { outline: none; }
+.slide:focus-visible { outline: 3px solid #7a9aaa; outline-offset: -3px; }
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.slide-inner {
+  width: min(1180px, calc(100vw - 80px));
+  height: calc(100vh - 110px);
+  margin: 0 auto;
+  overflow: auto;
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(23, 33, 43, 0.12);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(35, 40, 46, 0.16);
+  padding: 38px 46px 44px;
+}
+.title-slide .slide-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+  linear-gradient(135deg, rgba(255,255,255,0.9), rgba(250,245,238,0.86)),
+  radial-gradient(circle at right top, rgba(201,127,49,0.14), transparent 35%);
+}
+.eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.82rem; color: #8b3f1d; margin: 0 0 1rem; }
+.instructions { color: #5d6770; margin-top: 1.5rem; font-size: 1rem; }
+h1, h2, h3, h4 { line-height: 1.08; color: #1a2834; margin: 0 0 0.8rem; }
+h1 { font-size: clamp(2.4rem, 4.6vw, 4.8rem); max-width: 12ch; }
+h2 { font-size: clamp(2rem, 3.4vw, 3.4rem); border-bottom: 2px solid rgba(139,63,29,0.2); padding-bottom: 0.5rem; margin-bottom: 1.4rem; }
+h3 { font-size: clamp(1.4rem, 2.2vw, 2.1rem); margin-top: 1.8rem; margin-bottom: 0.6rem; }
+p, ul, ol, blockquote, table, pre { margin: 0 0 1.1rem; font-size: clamp(1.08rem, 1.6vw, 1.32rem); line-height: 1.55; }
+img { max-width: 100%; height: auto; display: block; margin: 1rem auto; border-radius: 18px; box-shadow: 0 14px 42px rgba(35, 40, 46, 0.18); }
+ul, ol { padding-left: 1.35rem; }
+li { margin: 0.38rem 0; }
+blockquote { border-top: 4px solid #c97f31; border-bottom: 4px solid #c97f31; padding: 0.8rem 1.5rem; background: #fff6ea; border-radius: 14px; text-align: center; max-width: 80%; margin-left: auto; margin-right: auto; }
+details { margin: 0 0 1rem; border: 1px solid rgba(23, 33, 43, 0.12); border-radius: 14px; background: rgba(255,255,255,0.72); overflow: hidden; }
+summary { cursor: pointer; font-weight: 700; padding: 0.75rem 0.95rem; background: rgba(23, 33, 43, 0.06); }
+details > :not(summary) { padding-left: 0.95rem; padding-right: 0.95rem; }
+pre { background: #1f2430; color: #f3f4f6; padding: 1rem; border-radius: 16px; overflow-x: auto; }
+.affiancati { display: flex; gap: 1rem; align-items: flex-start; }
+.affiancati .colonna { flex: 1 1 0; min-width: 0; }
+@media (max-width: 700px) { .affiancati { flex-direction: column; } .affiancati .colonna { width: 100%; } }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+p code, li code, td code, th code, blockquote code { background: rgba(23, 33, 43, 0.07); padding: 0.08rem 0.35rem; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.92); border-radius: 14px; overflow: hidden; }
+th, td { border: 1px solid rgba(23, 33, 43, 0.12); padding: 0.55rem 0.7rem; vertical-align: top; text-align: left; }
+tr.corretta td { background: #d4edda; font-weight: 600; }
+th { background: #f2e7d7; }
+hr { border: 0; border-top: 1px solid rgba(23, 33, 43, 0.12); margin: 1.2rem 0; }
+a { color: #8b3f1d; }
+ol.exercise-list { list-style: none; padding-left: 0; }
+ol.exercise-list > li { display: flex; align-items: baseline; gap: 0.5em; flex-wrap: wrap; }
+a.ex-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78em; font-weight: 600; background: rgba(139,63,29,0.1); border: 1px solid rgba(139,63,29,0.25); color: #8b3f1d; padding: 0.05rem 0.4rem; border-radius: 5px; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+a.ex-id:hover { background: rgba(139,63,29,0.18); }
+.controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px 18px;
+  color: #213242;
+}
+.progress {
+  flex: 1;
+  height: 6px;
+  background: rgba(23, 33, 43, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, #c97f31, #7a9aaa); }
+.counter { min-width: 70px; text-align: right; font-size: 0.95rem; }
+.nav button {
+  border: 0;
+  background: rgba(255,255,255,0.82);
+  color: #213242;
+  border-radius: 999px;
+  padding: 0.72rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(35, 40, 46, 0.12);
+}
+.nav { display: flex; gap: 10px; }
+@media (max-width: 820px) {
+  .slide { padding: 18px 14px 78px; }
+  .slide-inner { width: 100%; height: calc(100vh - 96px); padding: 24px 22px 30px; border-radius: 20px; }
+  p, ul, ol, blockquote, table, pre { font-size: 1rem; }
+}
+
+</style>
+</head>
+<body>
+<div class="deck" role="region" aria-label="Diapositive">
+  
+<section class="slide title-slide active" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <p class="eyebrow">Fondamenti Teorici e Programmazione</p>
+    <h1>Simulazione secondo compitino - 11/12</h1>
+    <p class="instructions">Freccia destra o spazio per avanzare, freccia sinistra per tornare indietro — oppure i pulsanti "Indietro" e "Avanti" in fondo alla pagina.</p>
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <p>Soluzioni commentate della <strong>simulazione del secondo compitino</strong> svolta su Moodle: <strong>conoscenze di base</strong>, <strong>Modulo A</strong> e <strong>Modulo B</strong>.</p><ul><li><strong>Conoscenze di base:</strong> 9 domande a risposta multipla, 10 minuti (+1 esatta, −1 errata, 0 in bianco; si passa con 5/9)</li><li><strong>Modulo A:</strong> 3 esercizi da completare, 30 minuti (30 punti)</li><li><strong>Modulo B:</strong> 3 domande a 2 menu a tendina, 20 minuti (30 punti)</li></ul>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="conoscenze-di-base-come-è-andata">Conoscenze di base: come è andata</h2><p>9 domande sugli argomenti della seconda metà del Modulo A (ricorsione, scope, array, matrici, array associativi, stringhe, oggetti).</p><ul><li>risultati sul miglior tentativo di <strong>52</strong> studenti (62 consegne totali)</li><li>punteggio medio: <strong>2.9</strong> su 9 (mediana <strong>3</strong>)</li><li>hanno raggiunto la sufficienza (5/9): <strong>18</strong> su 52 (<strong>35%</strong>)</li></ul><table><thead><tr><th>Domanda</th><th>Argomento</th><th>Corrette</th><th>Errate</th><th>In bianco</th></tr></thead><tbody><tr><td><a href="#domanda-1">1</a></td><td>Ricorsione: caso base mancante</td><td>73%</td><td>25%</td><td>2%</td></tr><tr><td><a href="#domanda-2">2</a></td><td>Variabili e scope: shadowing</td><td>40%</td><td>52%</td><td>8%</td></tr><tr><td><a href="#domanda-3">3</a></td><td>Array: indice oltre la lunghezza</td><td>87%</td><td>10%</td><td>4%</td></tr><tr><td><a href="#domanda-4">4</a></td><td>Array: passaggio per riferimento</td><td>40%</td><td>54%</td><td>6%</td></tr><tr><td><a href="#domanda-5">5</a></td><td>Matrici: numero di colonne</td><td>67%</td><td>13%</td><td>19%</td></tr><tr><td><a href="#domanda-6">6</a></td><td>Array associativi: ciclo <code>for ... in</code></td><td>63%</td><td>29%</td><td>8%</td></tr><tr><td><a href="#domanda-7">7</a></td><td>Stringhe: <code>split()</code> senza separatore</td><td>21%</td><td>58%</td><td>21%</td></tr><tr><td><a href="#domanda-8">8</a></td><td>Oggetti: riferimento a metodo vs invocazione</td><td>85%</td><td>6%</td><td>10%</td></tr><tr><td><a href="#domanda-9">9</a></td><td>Array: <code>new Array(3)</code></td><td>79%</td><td>15%</td><td>6%</td></tr></tbody></table><p>Per ogni domanda: <strong>soluzione</strong>, <strong>spiegazione</strong> ed <strong>errori più comuni</strong>.</p>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-1">Domanda 1</h2><p><strong>Ricorsione: caso base mancante.</strong> Che cosa succede se si definisce una funzione ricorsiva <strong>senza un caso base</strong> (oppure con un caso base che non viene mai raggiunto)?</p><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td>La funzione richiama se stessa all&#x27;infinito fino a esaurire la memoria (errore di stack overflow)</td><td>73% (38)</td></tr><tr><td>La funzione si ferma automaticamente dopo la prima chiamata restituendo <code>undefined</code></td><td>23% (12)</td></tr><tr><td>JavaScript converte automaticamente la funzione in un ciclo <code>while</code> finito</td><td>0% (0)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>2% (1)</td></tr><tr><td><em>in bianco</em></td><td>2% (1)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> La funzione richiama se stessa all&#x27;infinito fino a esaurire la memoria (errore di stack overflow)</p><p>Senza un caso base raggiungibile, ogni chiamata ricorsiva ne genera un&#x27;altra all&#x27;infinito: lo stack delle chiamate si riempie e il programma termina con un errore (<em>stack overflow</em>).</p><p><strong>Errori comuni.</strong> JavaScript non interrompe automaticamente la ricorsione restituendo <code>undefined</code>, né la trasforma in un ciclo finito: garantire la terminazione (caso base + passo ricorsivo che si avvicina al caso base) è responsabilità di chi scrive la funzione.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-2">Domanda 2</h2><p><strong>Variabili e scope: shadowing.</strong> Che cosa stampa il seguente codice?</p><pre><code class="language-js">let x = 10;
+function cambia(x) {
+    x = 20;
+}
+cambia(x);
+console.log(x);</code></pre><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>10</code></td><td>40% (21)</td></tr><tr><td><code>20</code></td><td>46% (24)</td></tr><tr><td><code>undefined</code></td><td>6% (3)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>8% (4)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> <code>10</code></p><p>Il parametro formale <code>x</code> della funzione <code>cambia(x)</code> è una <strong>variabile locale</strong> che nasconde (fa <em>shadowing</em> su) la variabile globale <code>x</code>. Inoltre i numeri sono passati <strong>per valore</strong>: l&#x27;assegnazione <code>x = 20</code> modifica solo il parametro locale e non ha alcun effetto sulla variabile globale <code>x</code>, che resta <code>10</code>.</p><p><strong>Errori comuni.</strong> <code>20</code> si ottiene se si confonde il parametro locale <code>x</code> con la variabile globale omonima; <code>undefined</code> si avrebbe solo se si stampasse il valore restituito da <code>cambia(x)</code> (che non ha <code>return</code>).</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-3">Domanda 3</h2><p><strong>Array: indice oltre la lunghezza.</strong> Dato l&#x27;array <code>let a = [10, 20, 30];</code>, che cosa accade in JavaScript se si legge <code>a[3]</code>?</p><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td>Leggere <code>a[3]</code> restituisce <code>undefined</code></td><td>87% (45)</td></tr><tr><td>Genera un errore bloccante perché l&#x27;indice supera la lunghezza iniziale</td><td>6% (3)</td></tr><tr><td>Leggere <code>a[3]</code> restituisce <code>0</code></td><td>4% (2)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>4% (2)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> Leggere <code>a[3]</code> restituisce <code>undefined</code></p><p>Con 3 elementi gli indici validi sono <code>0</code>, <code>1</code> e <code>2</code> (l&#x27;ultimo indice è <code>a.length - 1</code>). In JavaScript leggere oltre la fine di un array non genera un errore e non restituisce <code>0</code>, ma restituisce <code>undefined</code>.</p><p><strong>Errori comuni.</strong> In altri linguaggi leggere oltre la fine di un array genera un errore bloccante, ma in JavaScript no; allo stesso modo non viene restituito <code>0</code> come valore predefinito.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-4">Domanda 4</h2><p><strong>Array: passaggio per riferimento.</strong> Che cosa stampa il seguente codice?</p><pre><code class="language-js">let a = [1, 2, 3];
+let b = a;
+b[0] = 9;
+console.log(a[0], b[0]);</code></pre><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>9 9</code></td><td>40% (21)</td></tr><tr><td><code>1 9</code></td><td>44% (23)</td></tr><tr><td><code>1 1</code></td><td>4% (2)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>6% (3)</td></tr><tr><td><em>in bianco</em></td><td>6% (3)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> <code>9 9</code></p><p>Gli array sono gestiti <strong>per riferimento</strong>: <code>let b = a</code> non crea una copia indipendente dell&#x27;array, ma copia il riferimento allo <strong>stesso</strong> array in memoria. Modificare <code>b[0] = 9</code> cambia quindi anche <code>a[0]</code>, per cui entrambi valgono <code>9</code>.</p><p><strong>Errori comuni.</strong> <code>1 9</code> si otterrebbe se l&#x27;assegnazione <code>let b = a</code> creasse una copia indipendente come avviene per i tipi primitivi (numeri, stringhe, booleani); <code>1 1</code> ignora invece la modifica <code>b[0] = 9</code>.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-5">Domanda 5</h2><p><strong>Matrici: numero di colonne.</strong> In JavaScript una matrice <code>m</code> è rappresentata come un array di array (in cui ogni elemento <code>m[i]</code> è una riga). Quale espressione indica il numero di <strong>colonne</strong> della prima riga?</p><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>m[0].length</code></td><td>67% (35)</td></tr><tr><td><code>m.length</code></td><td>10% (5)</td></tr><tr><td><code>m.columns</code></td><td>4% (2)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>19% (10)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> <code>m[0].length</code></p><p>In un array di array:</p><ul><li><code>m.length</code> è il numero di <strong>righe</strong> (quanti sotto-array contiene <code>m</code>);</li><li><code>m[0]</code> è la prima riga (un array), quindi <code>m[0].length</code> è il numero di elementi della prima riga, cioè il numero di <strong>colonne</strong>.</li></ul><p><strong>Errori comuni.</strong> <code>m.length</code> indica il numero di righe (non di colonne); <code>m.columns</code> non è una proprietà esistente sugli array JavaScript (restituisce <code>undefined</code>).</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-6">Domanda 6</h2><p><strong>Array associativi: ciclo <code>for ... in</code>.</strong> In un ciclo <code>for (let k in voti)</code> applicato all&#x27;array associativo <code>let voti = { Anna: 28, Luca: 24 };</code>, che cosa contiene la variabile <code>k</code>?</p><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>k</code> contiene una chiave (prima <code>&quot;Anna&quot;</code>, poi <code>&quot;Luca&quot;</code>)</td><td>63% (33)</td></tr><tr><td><code>k</code> contiene un valore (<code>28</code>, poi <code>24</code>)</td><td>17% (9)</td></tr><tr><td><code>k</code> contiene una chiave (prima <code>28</code>, poi <code>24</code>)</td><td>6% (3)</td></tr><tr><td><code>k</code> contiene un valore (<code>&quot;Anna&quot;</code>, poi <code>&quot;Luca&quot;</code>)</td><td>6% (3)</td></tr><tr><td><em>in bianco</em></td><td>8% (4)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> <code>k</code> contiene una chiave (prima <code>&quot;Anna&quot;</code>, poi <code>&quot;Luca&quot;</code>)</p><p>Il ciclo <code>for ... in</code> assegna alla variabile <code>k</code> le <strong>chiavi</strong> (nomi delle proprietà, cioè stringhe) dell&#x27;oggetto/array associativo, non i valori. Per leggere il voto associato alla chiave <code>k</code> si usa poi <code>voti[k]</code> (con le parentesi quadre, non <code>voti.k</code>).</p><p><strong>Errori comuni.</strong> <code>28</code> e <code>24</code> sono i <strong>valori</strong> associati alle proprietà, non ciò che viene assegnato a <code>k</code> dal ciclo <code>for ... in</code>; <code>&quot;Anna&quot;</code> e <code>&quot;Luca&quot;</code> sono invece le <strong>chiavi</strong>, non i valori.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-7">Domanda 7</h2><p><strong>Stringhe: <code>split()</code> senza separatore.</strong> Che cosa stampa il seguente codice?</p><pre><code class="language-js">let nome = &quot;Anna&quot;;
+let parti = nome.split(&quot;-&quot;);
+console.log(parti);</code></pre><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>[&quot;Anna&quot;]</code></td><td>21% (11)</td></tr><tr><td><code>[&quot;A&quot;, &quot;n&quot;, &quot;n&quot;, &quot;a&quot;]</code></td><td>33% (17)</td></tr><tr><td>Genera un errore</td><td>10% (5)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>15% (8)</td></tr><tr><td><em>in bianco</em></td><td>21% (11)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> <code>[&quot;Anna&quot;]</code></p><p><code>nome.split(&quot;-&quot;)</code> divide la stringa a ogni occorrenza del separatore <code>&quot;-&quot;</code>. Poiché <code>&quot;-&quot;</code> <strong>non compare</strong> in <code>&quot;Anna&quot;</code>, la stringa non viene spezzata e <code>split</code> restituisce un array di <strong>un solo elemento</strong> contenente la stringa intera: <code>[&quot;Anna&quot;]</code>.</p><p><strong>Errori comuni.</strong> <code>[&quot;A&quot;, &quot;n&quot;, &quot;n&quot;, &quot;a&quot;]</code> si ottiene solo passando la stringa vuota <code>nome.split(&quot;&quot;)</code>. Quando il separatore non è presente, <code>split</code> non genera un errore: lascia la stringa intera come unico elemento dell&#x27;array.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-8">Domanda 8</h2><p><strong>Oggetti: riferimento a metodo vs invocazione.</strong> Dato un oggetto <code>persona</code> che possiede un metodo <code>saluta</code>, qual è la differenza tra scrivere <code>persona.saluta</code> e <code>persona.saluta()</code>?</p><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>persona.saluta</code> fa riferimento alla funzione stessa senza eseguirla, mentre <code>persona.saluta()</code> la invoca (esegue il metodo)</td><td>85% (44)</td></tr><tr><td>Non c&#x27;è alcuna differenza: le parentesi tonde sono facoltative quando il metodo non ha parametri</td><td>2% (1)</td></tr><tr><td><code>persona.saluta</code> esegue il metodo, mentre <code>persona.saluta()</code> genera un errore di sintassi</td><td>4% (2)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>10% (5)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> <code>persona.saluta</code> fa riferimento alla funzione stessa senza eseguirla, mentre <code>persona.saluta()</code> la invoca (esegue il metodo)</p><p>Le parentesi tonde <code>()</code> sono indispensabili per <strong>eseguire</strong> un metodo (anche quando non accetta parametri). Ometterle accede alla proprietà e restituisce la funzione stessa, senza eseguirne il corpo.</p><p><strong>Errori comuni.</strong> Le parentesi tonde non sono facoltative nemmeno quando il metodo non ha parametri: senza <code>()</code> la funzione non viene eseguita, mentre con <code>()</code> viene invocata normalmente (senza generare errori di sintassi).</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="domanda-9">Domanda 9</h2><p><strong>Array: <code>new Array(3)</code>.</strong> Dopo l&#x27;istruzione <code>let a = new Array(3);</code>, che cosa contiene l&#x27;array <code>a</code>?</p><div class="affiancati"><div class="colonna"><table><thead><tr><th>Opzione</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td>Tre posizioni vuote: leggendo <code>a[0]</code>, <code>a[1]</code> o <code>a[2]</code> si ottiene <code>undefined</code></td><td>79% (41)</td></tr><tr><td>Un solo elemento, il numero <code>3</code></td><td>8% (4)</td></tr><tr><td>I tre numeri <code>0</code>, <code>1</code> e <code>2</code></td><td>6% (3)</td></tr><tr><td><em>Nessuna delle risposte è corretta</em></td><td>2% (1)</td></tr><tr><td><em>in bianco</em></td><td>6% (3)</td></tr></tbody></table></div><div class="colonna"><p><strong>Soluzione:</strong> Tre posizioni vuote: leggendo <code>a[0]</code>, <code>a[1]</code> o <code>a[2]</code> si ottiene <code>undefined</code></p><p>Con un solo argomento numerico, <code>new Array(3)</code> crea un array di lunghezza <code>3</code> (<code>a.length === 3</code>) le cui posizioni non contengono ancora alcun valore: leggendo <code>a[0]</code>, <code>a[1]</code> o <code>a[2]</code> si ottiene <code>undefined</code>.</p><p><strong>Errori comuni.</strong> <code>[3]</code> (con le parentesi quadre) crea un array di un solo elemento contenente il numero <code>3</code>, mentre <code>new Array(3)</code> usa <code>3</code> come lunghezza; le posizioni inoltre restano vuote e non vengono riempite automaticamente con gli indici <code>0, 1, 2</code>.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a-la-prova">Modulo A: la prova</h2><p>Seconda parte della simulazione: <strong>programmi JavaScript da completare</strong> scegliendo, per ogni menu a tendina, il frammento di codice corretto.</p><ul><li>3 esercizi da 10 punti (<strong>matrici</strong>, <strong>ricorsione</strong>, <strong>oggetti</strong>), 30 minuti</li><li>4 menu a tendina per esercizio, da 2.5 punti ciascuno</li><li>risposta errata −0.75, lasciata in bianco 0</li><li>nella prova vera ci saranno 5 domande da 6 punti (30 punti in 45 minuti)</li></ul><table><thead><tr><th>Esercizio</th><th>Argomento</th><th>Menu</th><th>Punti per menu</th></tr></thead><tbody><tr><td><a href="#modulo-a---esercizio-1-matrici">1</a></td><td>Matrici: simmetria e diagonale secondaria</td><td>4</td><td>2.5</td></tr><tr><td><a href="#modulo-a---esercizio-2-ricorsione">2</a></td><td>Ricorsione: potenze in un array</td><td>4</td><td>2.5</td></tr><tr><td><a href="#modulo-a---esercizio-3-oggetti">3</a></td><td>Oggetti: metodi e <code>this</code></td><td>4</td><td>2.5</td></tr></tbody></table>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a-come-è-andata">Modulo A: come è andata</h2><ul><li><strong>48</strong> studenti hanno completato la prova (miglior tentativo per studente; 51 consegne totali)</li><li>punteggio medio: <strong>17.9</strong> su 30; mediana <strong>20.25</strong></li><li>punteggio ≥ 18/30: <strong>26</strong> su 48 (<strong>54%</strong>)</li></ul><table><thead><tr><th>Esercizio</th><th>Argomento</th><th>Risposte corrette (media sui 4 menu)</th></tr></thead><tbody><tr><td><a href="#modulo-a---esercizio-1-soluzione">1</a></td><td>Matrici</td><td>71%</td></tr><tr><td><a href="#modulo-a---esercizio-2-soluzione">2</a></td><td>Ricorsione</td><td>61%</td></tr><tr><td><a href="#modulo-a---esercizio-3-soluzione">3</a></td><td>Oggetti</td><td>71%</td></tr></tbody></table><p>Vediamo gli esercizi e i singoli menu uno per uno.</p>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a---esercizio-1-matrici">Modulo A - Esercizio 1: matrici</h2><p>Scrivere un programma in JavaScript che definisca una funzione <code>eSimmetrica(M)</code> che, data una matrice quadrata <code>M</code> (array di array di numeri), restituisce <code>true</code> se la matrice è simmetrica rispetto alla diagonale principale (<code>M[i][j] === M[j][i]</code> per ogni coppia di indici <code>i, j</code>) e <code>false</code> altrimenti.</p><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NjAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgNTYwIDI1MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj4KPHJlY3Qgd2lkdGg9IjU2MCIgaGVpZ2h0PSIyNTAiIGZpbGw9IndoaXRlIi8+Cjx0ZXh0IHg9IjEzNSIgeT0iMzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyZTdkMzIiIGZvbnQtd2VpZ2h0PSJib2xkIj5TaW1tZXRyaWNhPC90ZXh0Pgo8dGV4dCB4PSI0MjUiIHk9IjMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjYzYyODI4IiBmb250LXdlaWdodD0iYm9sZCI+Tm9uIHNpbW1ldHJpY2E8L3RleHQ+CjxyZWN0IHg9IjYwIiB5PSI1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZWVlZWVlIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxyZWN0IHg9IjExMCIgeT0iNTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2JiZGVmYiIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIxNjAiIHk9IjUwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNjOGU2YzkiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iNjAiIHk9IjEwMCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjYmJkZWZiIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxyZWN0IHg9IjExMCIgeT0iMTAwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNlZWVlZWUiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iMTYwIiB5PSIxMDAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZTBiMiIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSI2MCIgeT0iMTUwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNjOGU2YzkiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iMTEwIiB5PSIxNTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZTBiMiIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIxNjAiIHk9IjE1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZWVlZWVlIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxyZWN0IHg9IjM1MCIgeT0iNTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2VlZWVlZSIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSI0MDAiIHk9IjUwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmNkZDIiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iNDUwIiB5PSI1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjYzhlNmM5IiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxyZWN0IHg9IjM1MCIgeT0iMTAwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNmZmNkZDIiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iNDAwIiB5PSIxMDAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2VlZWVlZSIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSI0NTAiIHk9IjEwMCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZmZlMGIyIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxyZWN0IHg9IjM1MCIgeT0iMTUwIiB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIGZpbGw9IiNjOGU2YzkiIHN0cm9rZT0iIzU1NSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHJlY3QgeD0iNDAwIiB5PSIxNTAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZTBiMiIgc3Ryb2tlPSIjNTU1IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSI0NTAiIHk9IjE1MCIgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZWVlZWVlIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjEzNSIgeT0iMjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMzMzIj5jYXNlbGxlIHNwZWN1bGFyaSB1Z3VhbGk8L3RleHQ+Cjx0ZXh0IHg9IjQyNSIgeT0iMjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE2IiBmaWxsPSIjMzMzIj5NWzBdWzFdID0gNywgTVsxXVswXSA9IDI8L3RleHQ+CjxsaW5lIHgxPSI2MCIgeTE9IjUwIiB4Mj0iMjEwIiB5Mj0iMjAwIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiBvcGFjaXR5PSIwLjYiLz4KPGxpbmUgeDE9IjM1MCIgeTE9IjUwIiB4Mj0iNTAwIiB5Mj0iMjAwIiBzdHJva2U9IiM1NTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiA1IiBvcGFjaXR5PSIwLjYiLz4KPHRleHQgeD0iODUuMCIgeT0iODIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiI+MTwvdGV4dD4KPHRleHQgeD0iMTM1LjAiIHk9IjgyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyMjIiPjc8L3RleHQ+Cjx0ZXh0IHg9IjE4NS4wIiB5PSI4Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMjIyIj4zPC90ZXh0Pgo8dGV4dCB4PSI4NS4wIiB5PSIxMzIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiI+NzwvdGV4dD4KPHRleHQgeD0iMTM1LjAiIHk9IjEzMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMjIyIj40PC90ZXh0Pgo8dGV4dCB4PSIxODUuMCIgeT0iMTMyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyMjIiPjk8L3RleHQ+Cjx0ZXh0IHg9Ijg1LjAiIHk9IjE4Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMjIyIj4zPC90ZXh0Pgo8dGV4dCB4PSIxMzUuMCIgeT0iMTgyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyMjIiPjk8L3RleHQ+Cjx0ZXh0IHg9IjE4NS4wIiB5PSIxODIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiI+ODwvdGV4dD4KPHRleHQgeD0iMzc1LjAiIHk9IjgyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyMjIiPjE8L3RleHQ+Cjx0ZXh0IHg9IjQyNS4wIiB5PSI4Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMjIyIj43PC90ZXh0Pgo8dGV4dCB4PSI0NzUuMCIgeT0iODIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiI+MzwvdGV4dD4KPHRleHQgeD0iMzc1LjAiIHk9IjEzMi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMjIyIj4yPC90ZXh0Pgo8dGV4dCB4PSI0MjUuMCIgeT0iMTMyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyMjIiPjQ8L3RleHQ+Cjx0ZXh0IHg9IjQ3NS4wIiB5PSIxMzIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiI+OTwvdGV4dD4KPHRleHQgeD0iMzc1LjAiIHk9IjE4Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMjIyIj4zPC90ZXh0Pgo8dGV4dCB4PSI0MjUuMCIgeT0iMTgyLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMyMjIiPjk8L3RleHQ+Cjx0ZXh0IHg9IjQ3NS4wIiB5PSIxODIuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiI+ODwvdGV4dD4KPC9zdmc+Cg==" alt="Due matrici 3 per 3 con la diagonale principale tratteggiata. A sinistra una matrice simmetrica, con righe (1, 7, 3), (7, 4, 9), (3, 9, 8): gli elementi in posizione speculare rispetto alla diagonale sono uguali. A destra una matrice non simmetrica, con righe (1, 7, 3), (2, 4, 9), (3, 9, 8): l&#x27;elemento in riga 0 colonna 1 vale 7 ma quello in riga 1 colonna 0 vale 2."></p><p>Nel programma principale, data una matrice quadrata 3×3:</p><ul><li>calcolare e stampare la somma degli elementi sulla diagonale secondaria (dall&#x27;angolo in alto a destra a quello in basso a sinistra)</li><li>chiamare <code>eSimmetrica(M)</code> e stampare se la matrice è simmetrica oppure no</li></ul><p>Esempio (<code>M = [[2, 5, 1], [5, 3, 4], [1, 4, 6]]</code>):</p><pre><code>Somma diagonale secondaria: 5
+La matrice è simmetrica</code></pre>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a---esercizio-1-soluzione">Modulo A - Esercizio 1: soluzione</h2><pre><code class="language-js">function eSimmetrica(M) {
+  for (let i = 0; i &lt; M.length; i++) {
+    for (let j = i + 1; j &lt; M[i].length; j++) {
+      if (M[i][j] !== M[j][i]) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+let M = [
+  [2, 5, 1],
+  [5, 3, 4],
+  [1, 4, 6]
+];
+
+let somma = 0;
+for (let i = 0; i &lt; M.length; i++) {
+  somma += M[i][M.length - 1 - i];
+}
+console.log(&quot;Somma diagonale secondaria: &quot; + somma);
+let esito = eSimmetrica(M) ? &quot;La matrice è simmetrica&quot; : &quot;La matrice non è simmetrica&quot;;
+console.log(esito);</code></pre><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 1</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>M[i].length</code></td><td>69% (33)</td></tr><tr><td><code>M[i].length - 1</code></td><td>25% (12)</td></tr><tr><td><code>i</code></td><td>4% (2)</td></tr><tr><td><code>0</code></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>2% (1)</td></tr></tbody></table></div><div class="colonna"><p>Il ciclo interno scorre le colonne a destra della diagonale, da <code>i + 1</code> fino all&#x27;ultima colonna della riga <code>i</code> (indice <code>M[i].length - 1</code>), quindi la condizione è <code>j &lt; M[i].length</code>.</p><ul><li><code>M[i].length - 1</code> salterebbe sempre l&#x27;ultima colonna</li><li>con <code>j &lt; i</code> o <code>j &lt; 0</code> il ciclo non entrerebbe mai (poiché <code>j</code> parte da <code>i + 1</code>)</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 2</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>M[i][j] !== M[j][i]</code></td><td>79% (38)</td></tr><tr><td><code>M[i][j] === M[j][i]</code></td><td>8% (4)</td></tr><tr><td><code>M[i][i] !== M[j][j]</code></td><td>2% (1)</td></tr><tr><td><code>M[i][j] !== M[i][j + 1]</code></td><td>8% (4)</td></tr><tr><td><em>in bianco</em></td><td>2% (1)</td></tr></tbody></table></div><div class="colonna"><p>Una matrice è simmetrica se ogni elemento sopra la diagonale coincide con il suo simmetrico sotto la diagonale: appena si trova una coppia <strong>diversa</strong> (<code>!==</code>), si può restituire subito <code>false</code>.</p><ul><li><code>===</code> restituirebbe <code>false</code> alla prima coppia uguale</li><li><code>M[i][i] !== M[j][j]</code> confronta gli elementi sulla diagonale principale tra loro</li><li><code>M[i][j] !== M[i][j + 1]</code> confronta due elementi adiacenti sulla stessa riga</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 3</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>true</code></td><td>96% (46)</td></tr><tr><td><code>false</code></td><td>0% (0)</td></tr><tr><td><code>M</code></td><td>2% (1)</td></tr><tr><td><code>0</code></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>2% (1)</td></tr></tbody></table></div><div class="colonna"><p>Se entrambi i cicli terminano senza aver mai incontrato una coppia asimmetrica, tutte le coppie sono uguali e la funzione restituisce <code>true</code>.</p></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 4</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>M[i][M.length - 1 - i]</code></td><td>42% (20)</td></tr><tr><td><code>M[i][i]</code></td><td>8% (4)</td></tr><tr><td><code>M[i][M.length - i]</code></td><td>29% (14)</td></tr><tr><td><code>M[M.length - 1][i]</code></td><td>2% (1)</td></tr><tr><td><em>in bianco</em></td><td>19% (9)</td></tr></tbody></table></div><div class="colonna"><p>Sulla <strong>diagonale secondaria</strong>, alla riga <code>i</code> corrisponde la colonna <code>M.length - 1 - i</code>: per una 3×3 sono <code>M[0][2]</code>, <code>M[1][1]</code>, <code>M[2][0]</code>.</p><ul><li><code>M[i][M.length - i]</code> sfora di 1 (per <code>i = 0</code> legge <code>M[0][3]</code>, cioè <code>undefined</code>)</li><li><code>M[i][i]</code> è la diagonale <strong>principale</strong></li><li><code>M[M.length - 1][i]</code> somma l&#x27;ultima riga</li></ul><p><strong>Verifica</strong> con <code>M = [[2, 5, 1], [5, 3, 4], [1, 4, 6]]</code>: diagonale secondaria <code>1 + 3 + 1 = 5</code>; le coppie simmetriche <code>(5, 5)</code>, <code>(1, 1)</code> e <code>(4, 4)</code> coincidono, quindi <code>eSimmetrica(M)</code> restituisce <code>true</code>.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a---esercizio-2-ricorsione">Modulo A - Esercizio 2: ricorsione</h2><p>Scrivere un programma in JavaScript che definisca una funzione <strong>ricorsiva</strong> <code>potenza(base, esp)</code> che calcola <code>base</code> elevato a <code>esp</code> (dove <code>esp</code> è un intero <code>&gt;= 0</code>), senza usare cicli né l&#x27;operatore <code>**</code>.</p><p>Nel programma principale:</p><ul><li>leggere da tastiera una base <code>b</code> e un esponente massimo <code>n</code> (<code>&gt;= 0</code>)</li><li>costruire un array <code>potenze</code> contenente le potenze di <code>b</code> da esponente <code>0</code> a <code>n</code> usando la funzione <code>potenza</code></li><li>stamparle separate da virgola</li></ul><p>Esempio (<code>b = 2</code>, <code>n = 4</code>):</p><pre><code>Potenze di 2: 1, 2, 4, 8, 16</code></pre>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a---esercizio-2-soluzione">Modulo A - Esercizio 2: soluzione</h2><pre><code class="language-js">function potenza(base, esp) {
+  if (esp === 0) {
+    return 1;
+  }
+  return base * potenza(base, esp - 1);
+}
+
+let b = Number(prompt(&quot;Base:&quot;));
+let n = Number(prompt(&quot;Esponente massimo (&gt;= 0):&quot;));
+let potenze = [];
+for (let i = 0; i &lt;= n; i++) {
+  potenze[i] = potenza(b, i);
+}
+console.log(&quot;Potenze di &quot; + b + &quot;: &quot; + potenze.join(&quot;, &quot;));</code></pre><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 1</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>esp === 0</code></td><td>65% (31)</td></tr><tr><td><code>base === 0</code></td><td>6% (3)</td></tr><tr><td><code>esp === 1</code></td><td>6% (3)</td></tr><tr><td><code>esp &lt; 0</code></td><td>23% (11)</td></tr><tr><td><em>in bianco</em></td><td>0% (0)</td></tr></tbody></table></div><div class="colonna"><p>È la condizione del <strong>caso base</strong>: la ricorsione diminuisce <code>esp</code> di 1 a ogni chiamata fino a <code>0</code>.</p><ul><li><code>esp &lt; 0</code> non verrebbe mai raggiunta partendo da <code>esp &gt;= 0</code> (ricorsione infinita)</li><li><code>esp === 1</code> fallirebbe subito alla prima chiamata del ciclo (<code>potenza(b, 0)</code>), causando ricorsione infinita</li><li><code>base === 0</code> controlla la base invece dell&#x27;esponente</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 2</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>1</code></td><td>60% (29)</td></tr><tr><td><code>0</code></td><td>25% (12)</td></tr><tr><td><code>base</code></td><td>6% (3)</td></tr><tr><td><code>esp</code></td><td>8% (4)</td></tr><tr><td><em>in bianco</em></td><td>0% (0)</td></tr></tbody></table></div><div class="colonna"><p>Qualunque numero elevato a <code>0</code> vale <code>1</code>, ed <code>1</code> è l&#x27;elemento neutro della moltiplicazione.</p><ul><li>restituire <code>0</code> azzererebbe tutto il prodotto finale</li><li>restituire <code>base</code> moltiplicherebbe per <code>base</code> una volta di troppo</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 3</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>base * potenza(base, esp - 1)</code></td><td>77% (37)</td></tr><tr><td><code>base + potenza(base, esp - 1)</code></td><td>0% (0)</td></tr><tr><td><code>esp * potenza(base, esp - 1)</code></td><td>6% (3)</td></tr><tr><td><code>base * potenza(base - 1, esp)</code></td><td>6% (3)</td></tr><tr><td><em>in bianco</em></td><td>10% (5)</td></tr></tbody></table></div><div class="colonna"><p>È la traduzione diretta di <code>base^esp = base * base^(esp - 1)</code>: si moltiplica <code>base</code> per la potenza con esponente ridotto di <code>1</code>.</p><ul><li><code>+</code> somma invece di moltiplicare</li><li><code>esp * ...</code> moltiplica per l&#x27;esponente invece che per la base</li><li><code>potenza(base - 1, esp)</code> riduce la base invece dell&#x27;esponente (non raggiunge mai <code>esp === 0</code>)</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 4</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>potenza(b, i)</code></td><td>44% (21)</td></tr><tr><td><code>potenza(i, b)</code></td><td>2% (1)</td></tr><tr><td><code>potenza(b, n)</code></td><td>46% (22)</td></tr><tr><td><code>b * i</code></td><td>2% (1)</td></tr><tr><td><em>in bianco</em></td><td>6% (3)</td></tr></tbody></table></div><div class="colonna"><p>A ogni giro del ciclo <code>for</code>, <code>i</code> rappresenta l&#x27;esponente corrente (da <code>0</code> a <code>n</code>), quindi si calcola <code>b^i</code> chiamando <code>potenza(b, i)</code>.</p><ul><li><code>potenza(b, n)</code> inserisce sempre lo stesso valore (<code>b^n</code>) in tutte le celle</li><li><code>potenza(i, b)</code> scambia base ed esponente (<code>i^b</code>)</li></ul><p><strong>Verifica</strong> con <code>b = 2, n = 4</code>: <code>potenza(2, 0) = 1</code>, <code>potenza(2, 1) = 2</code>, <code>potenza(2, 2) = 4</code>, <code>potenza(2, 3) = 8</code>, <code>potenza(2, 4) = 16</code>.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a---esercizio-3-oggetti">Modulo A - Esercizio 3: oggetti</h2><p>Scrivere un programma in JavaScript che definisca un oggetto <code>studente</code> con le proprietà <code>nome</code> (stringa) e <code>voti</code> (array di voti numerici) e due <strong>metodi</strong>:</p><ul><li><code>aggiungiVoto(v)</code>, che aggiunge il voto <code>v</code> in fondo all&#x27;array <code>voti</code> dell&#x27;oggetto solo se <code>v</code> è compreso tra 18 e 30 (estremi inclusi)</li><li><code>media()</code>, che calcola e restituisce la media aritmetica dei voti memorizzati nell&#x27;oggetto</li></ul><p>Nel programma principale, chiamare <code>aggiungiVoto</code> prima con <code>26</code> e poi con <code>15</code>, quindi stampare il nome dello studente, l&#x27;elenco dei voti registrati e la loro media.</p><p>Esempio (<code>nome = &quot;Anna&quot;</code>, <code>voti = [24, 28, 30]</code>):</p><pre><code>Studente: Anna
+Voti registrati: 24, 28, 30, 26
+Media: 27</code></pre>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-a---esercizio-3-soluzione">Modulo A - Esercizio 3: soluzione</h2><pre><code class="language-js">let studente = {
+  nome: &quot;Anna&quot;,
+  voti: [24, 28, 30],
+  aggiungiVoto: function(v) {
+    if (v &gt;= 18 &amp;&amp; v &lt;= 30) {
+      this.voti[this.voti.length] = v;
+    }
+  },
+  media: function() {
+    let somma = 0;
+    for (let i = 0; i &lt; this.voti.length; i++) {
+      somma += this.voti[i];
+    }
+    return somma / this.voti.length;
+  }
+};
+
+studente.aggiungiVoto(26);
+studente.aggiungiVoto(15);
+console.log(&quot;Studente: &quot; + studente.nome);
+console.log(&quot;Voti registrati: &quot; + studente.voti.join(&quot;, &quot;));
+console.log(&quot;Media: &quot; + studente.media());</code></pre><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 1</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>this.voti[this.voti.length] = v</code></td><td>71% (34)</td></tr><tr><td><code>voti[voti.length] = v</code></td><td>21% (10)</td></tr><tr><td><code>this.voti = v</code></td><td>2% (1)</td></tr><tr><td><code>this.voti[0] = v</code></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>6% (3)</td></tr></tbody></table></div><div class="colonna"><p>All&#x27;interno di un metodo si accede alle proprietà dell&#x27;oggetto tramite <code>this</code>. Per aggiungere un elemento in fondo all&#x27;array <code>this.voti</code>, lo si scrive nella prima posizione libera <code>this.voti.length</code>.</p><ul><li><code>voti[voti.length] = v</code> senza <code>this</code> cerca una variabile inesistente <code>voti</code> (errore)</li><li><code>this.voti = v</code> sovrascrive l&#x27;intero array con un singolo numero</li><li><code>this.voti[0] = v</code> sostituisce il primo voto invece di aggiungerne uno in fondo</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 2</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>this.voti.length</code></td><td>75% (36)</td></tr><tr><td><code>voti.length</code></td><td>19% (9)</td></tr><tr><td><code>this.length</code></td><td>2% (1)</td></tr><tr><td><code>this.voti</code></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>4% (2)</td></tr></tbody></table></div><div class="colonna"><p>Il ciclo scorre tutti gli elementi dell&#x27;array <code>voti</code> appartenente all&#x27;oggetto corrente, quindi serve <code>this.voti.length</code>.</p><ul><li><code>voti.length</code> manca di <code>this</code></li><li><code>this.length</code> è <code>undefined</code> perché <code>studente</code> è un oggetto, non un array</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 3</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>this.voti[i]</code></td><td>79% (38)</td></tr><tr><td><code>this.voti</code></td><td>0% (0)</td></tr><tr><td><code>voti[i]</code></td><td>15% (7)</td></tr><tr><td><code>this[i]</code></td><td>2% (1)</td></tr><tr><td><em>in bianco</em></td><td>4% (2)</td></tr></tbody></table></div><div class="colonna"><p>Si somma all&#x27;accumulatore l&#x27;<code>i</code>-esimo voto memorizzato nell&#x27;array <code>this.voti</code>.</p><ul><li><code>voti[i]</code> manca di <code>this</code></li><li><code>this[i]</code> cerca una proprietà numerica sull&#x27;oggetto <code>studente</code> (<code>undefined</code>)</li><li><code>this.voti</code> è l&#x27;intero array, non il singolo elemento</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 4</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>studente.media()</code></td><td>58% (28)</td></tr><tr><td><code>studente.media</code></td><td>19% (9)</td></tr><tr><td><code>media(studente)</code></td><td>17% (8)</td></tr><tr><td><code>this.media()</code></td><td>4% (2)</td></tr><tr><td><em>in bianco</em></td><td>2% (1)</td></tr></tbody></table></div><div class="colonna"><p>Nel programma principale si invoca il metodo sull&#x27;oggetto <code>studente</code> usando la dot notation e le parentesi tonde <code>()</code>.</p><ul><li><code>studente.media</code> senza parentesi stampa il codice della funzione anziché eseguirla (vedi domanda 8 di conoscenze di base)</li><li><code>media(studente)</code> cerca una funzione globale inesistente</li><li><code>this.media()</code> fuori dall&#x27;oggetto non si riferisce a <code>studente</code></li></ul><p><strong>Verifica:</strong> <code>26</code> è compreso tra 18 e 30 e viene aggiunto (<code>[24, 28, 30, 26]</code>), mentre <code>15</code> viene scartato. La media è <code>(24 + 28 + 30 + 26) / 4 = 108 / 4 = 27</code>.</p></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b-la-prova">Modulo B: la prova</h2><p>Terza parte della simulazione: <strong>domande con due menu a tendina</strong> sulla seconda metà del Modulo B.</p><ul><li>3 domande da 10 punti (<strong>grafi</strong>, <strong>alberi</strong>, <strong>automi</strong>), 20 minuti</li><li>2 menu a tendina per domanda, da 5 punti ciascuno</li><li>risposta errata −1.5, lasciata in bianco 0</li><li>nella prova vera ci saranno 5 domande da 6 punti (30 punti in 30 minuti)</li></ul><table><thead><tr><th>Domanda</th><th>Argomento</th><th>Menu</th><th>Punti per menu</th></tr></thead><tbody><tr><td><a href="#modulo-b---domanda-1-grafi">1</a></td><td>Grafi orientati: cicli, connessione forte e distanza</td><td>2</td><td>5</td></tr><tr><td><a href="#modulo-b---domanda-2-alberi">2</a></td><td>Alberi binari: visita simmetrica e posticipata</td><td>2</td><td>5</td></tr><tr><td><a href="#modulo-b---domanda-3-automi">3</a></td><td>Automi a stati finiti: linguaggio e accettazione</td><td>2</td><td>5</td></tr></tbody></table>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b-come-è-andata">Modulo B: come è andata</h2><ul><li><strong>46</strong> studenti hanno completato la prova</li><li>punteggio medio: <strong>14.5</strong> su 30; mediana <strong>15.25</strong></li><li>punteggio ≥ 18/30: <strong>16</strong> su 46 (<strong>35%</strong>)</li></ul><table><thead><tr><th>Domanda</th><th>Argomento</th><th>Risposte corrette (media sui 2 menu)</th></tr></thead><tbody><tr><td><a href="#modulo-b---domanda-1-soluzione">1</a></td><td>Grafi</td><td>73%</td></tr><tr><td><a href="#modulo-b---domanda-2-soluzione">2</a></td><td>Alberi</td><td>49%</td></tr><tr><td><a href="#modulo-b---domanda-3-soluzione">3</a></td><td>Automi</td><td>51%</td></tr></tbody></table>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b---domanda-1-grafi">Modulo B - Domanda 1: grafi</h2><p>Si consideri il grafo orientato G = (V, E) mostrato in figura, con insieme dei vertici V = {A, B, C, D, E} e insieme degli archi orientati E = {(A, B), (A, D), (B, C), (C, A), (C, E), (D, B), (D, E)}.</p><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMjkwIiB3aWR0aD0iNDIwIiBoZWlnaHQ9IjI5MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFyciIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMjIyMjIyIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MjAiIGhlaWdodD0iMjkwIiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9Ijk2LjAiIHkxPSIxMzkuNCIgeDI9IjE4My4wIiB5Mj0iMTQ0LjQiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz48bGluZSB4MT0iODUuNiIgeTE9IjE1Ny44IiB4Mj0iMTI2LjciIHkyPSIyMTcuNyIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxsaW5lIHgxPSIyMTAuMCIgeTE9IjEyMi4wIiB4Mj0iMjEwLjAiIHkyPSI3NS4wIiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PGxpbmUgeDE9IjE4OS45IiB5MT0iNjEuMSIgeDI9Ijk0LjYiIHkyPSIxMjMuMyIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjxsaW5lIHgxPSIyMjkuNyIgeTE9IjYxLjgiIHgyPSIzMjcuOSIgeTI9IjEzMC41IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PGxpbmUgeDE9IjE1Ni4xIiB5MT0iMjIwLjYiIHgyPSIxOTQuMiIgeTI9IjE2Ny45IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PGxpbmUgeDE9IjE2My45IiB5MT0iMjMwLjEiIHgyPSIzMjUuNCIgeTI9IjE1Ny4xIiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iNDgiIHI9IjI0IiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIxMCIgeT0iNTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPkM8L3RleHQ+PGNpcmNsZSBjeD0iNzIiIGN5PSIxMzgiIHI9IjI0IiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjcyIiB5PSIxNDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPkE8L3RleHQ+PGNpcmNsZSBjeD0iMjEwIiBjeT0iMTQ2IiByPSIyNCIgZmlsbD0iI2Y1ZjVmNSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyMTAiIHk9IjE1MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIyMjIyMiI+QjwvdGV4dD48Y2lyY2xlIGN4PSIxNDIiIGN5PSIyNDAiIHI9IjI0IiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjE0MiIgeT0iMjQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj5EPC90ZXh0PjxjaXJjbGUgY3g9IjM1MCIgY3k9IjE0NiIgcj0iMjQiIGZpbGw9IiNmNWY1ZjUiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzUwIiB5PSIxNTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPkU8L3RleHQ+PC9zdmc+Cg==" alt="Grafo orientato G con vertici A, B, C, D, E e archi orientati: da A verso B e D; da B verso C; da C verso A ed E; da D verso B ed E; da E non esce nessun arco."></p><ul><li>Il grafo G: <code>contiene almeno un ciclo ma non è fortemente connesso</code>, <code>è aciclico e non è fortemente connesso</code>, <code>contiene almeno un ciclo ed è fortemente connesso</code>, <code>è aciclico ed è fortemente connesso</code></li><li>La distanza dal vertice <strong>D</strong> al vertice <strong>A</strong> è: <code>3</code>, <code>2</code>, <code>4</code>, <code>infinita (non esiste un cammino)</code></li></ul>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b---domanda-1-soluzione">Modulo B - Domanda 1: soluzione</h2><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 1</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>contiene almeno un ciclo ma non è fortemente connesso</code></td><td>72% (33)</td></tr><tr><td><code>è aciclico e non è fortemente connesso</code></td><td>15% (7)</td></tr><tr><td><code>contiene almeno un ciclo ed è fortemente connesso</code></td><td>11% (5)</td></tr><tr><td><code>è aciclico ed è fortemente connesso</code></td><td>2% (1)</td></tr><tr><td><em>in bianco</em></td><td>0% (0)</td></tr></tbody></table></div><div class="colonna"><p>Si controllano le due proprietà una alla volta:</p><ul><li><strong>Cicli:</strong> il grafo <strong>non</strong> è aciclico, perché contiene ad esempio il ciclo diretto <code>A → B → C → A</code> (lunghezza 3) e anche <code>A → D → B → C → A</code> (lunghezza 4).</li><li><strong>Connessione forte:</strong> un grafo orientato è fortemente connesso se per <strong>ogni</strong> coppia ordinata di vertici <code>(u, v)</code> esiste un cammino diretto da <code>u</code> a <code>v</code>. Qui dal vertice <strong>E</strong> non esce alcun arco (grado di uscita 0), quindi da E non è possibile raggiungere nessun altro vertice: il grafo è debolmente connesso, ma <strong>non fortemente connesso</strong>.</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 2</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>3</code></td><td>74% (34)</td></tr><tr><td><code>2</code></td><td>4% (2)</td></tr><tr><td><code>4</code></td><td>7% (3)</td></tr><tr><td><code>infinita (non esiste un cammino)</code></td><td>15% (7)</td></tr><tr><td><em>in bianco</em></td><td>0% (0)</td></tr></tbody></table></div><div class="colonna"><p>La <strong>distanza</strong> tra due vertici è la lunghezza — cioè il numero di <strong>archi</strong> — del cammino diretto più breve che li collega.</p><p>Da <strong>D</strong> escono due archi:</p><ul><li><code>D → E</code> porta in un vicolo cieco (da E non escono archi)</li><li><code>D → B → C → A</code> raggiunge A attraversando <strong>3</strong> archi: <code>(D, B)</code>, <code>(B, C)</code> e <code>(C, A)</code></li></ul><p><strong>Errori comuni.</strong></p><ul><li><code>infinita</code> ignora che da <code>D</code> si può raggiungere <code>A</code> passando per <code>B</code> e <code>C</code> (<code>D → B → C → A</code>)</li><li><code>4</code> è il numero di <em>vertici</em> del cammino, non la lunghezza (che conta gli <em>archi</em>)</li><li><code>2</code> (o <code>1</code>) si ottiene percorrendo archi contromano: esiste <code>(A, D)</code>, non <code>(D, A)</code></li></ul></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b---domanda-2-alberi">Modulo B - Domanda 2: alberi</h2><p>Si consideri l&#x27;albero binario mostrato in figura, dove il nodo <strong>A</strong> è la radice.</p><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMzAwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjMwMCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFyciIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMjIyMjIyIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI0NDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9IjIwMi4xIiB5MT0iNTYuOCIgeDI9IjEzOS45IiB5Mj0iMTAxLjIiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjIzNy45IiB5MT0iNTYuOCIgeDI9IjMwMC4xIiB5Mj0iMTAxLjIiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjEwOC40IiB5MT0iMTMxLjMiIHgyPSI3Ny42IiB5Mj0iMTcwLjciIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjEzNS42IiB5MT0iMTMxLjMiIHgyPSIxNjYuNCIgeTI9IjE3MC43IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSIzMzEuNiIgeTE9IjEzMS4zIiB4Mj0iMzYyLjQiIHkyPSIxNzAuNyIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iMTY2LjYiIHkxPSIyMDUuNCIgeDI9IjEzOS40IiB5Mj0iMjQwLjYiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iNDQiIHI9IjIyIiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIyMCIgeT0iNTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPkE8L3RleHQ+PGNpcmNsZSBjeD0iMTIyIiBjeT0iMTE0IiByPSIyMiIgZmlsbD0iI2Y1ZjVmNSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxMjIiIHk9IjEyMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIyMjIyMiI+QjwvdGV4dD48Y2lyY2xlIGN4PSIzMTgiIGN5PSIxMTQiIHI9IjIyIiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjMxOCIgeT0iMTIxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj5DPC90ZXh0PjxjaXJjbGUgY3g9IjY0IiBjeT0iMTg4IiByPSIyMiIgZmlsbD0iI2Y1ZjVmNSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2NCIgeT0iMTk1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj5EPC90ZXh0PjxjaXJjbGUgY3g9IjE4MCIgY3k9IjE4OCIgcj0iMjIiIGZpbGw9IiNmNWY1ZjUiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTgwIiB5PSIxOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPkU8L3RleHQ+PGNpcmNsZSBjeD0iMzc2IiBjeT0iMTg4IiByPSIyMiIgZmlsbD0iI2Y1ZjVmNSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzNzYiIHk9IjE5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIyMjIyMiI+RjwvdGV4dD48Y2lyY2xlIGN4PSIxMjYiIGN5PSIyNTgiIHI9IjIyIiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjEyNiIgeT0iMjY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj5HPC90ZXh0Pjwvc3ZnPgo=" alt="Albero binario con radice A: A ha figlio sinistro B e figlio destro C; B ha figlio sinistro D e figlio destro E; E ha solo il figlio sinistro G; C ha solo il figlio destro F; le foglie sono D, G ed F."></p><ul><li>La sequenza dei nodi ottenuta con la <strong>visita simmetrica (inorder)</strong> è: <code>D B G E A C F</code>, <code>D B E G A C F</code>, <code>D G E B A C F</code>, <code>D B G E A F C</code></li><li>La sequenza ottenuta con la <strong>visita posticipata (postorder)</strong> è: <code>D G E B F C A</code>, <code>D E G B F C A</code>, <code>G D E B F C A</code>, <code>D G E B C F A</code></li></ul>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b---domanda-2-soluzione">Modulo B - Domanda 2: soluzione</h2><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 1</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>D B G E A C F</code></td><td>39% (18)</td></tr><tr><td><code>D B E G A C F</code></td><td>15% (7)</td></tr><tr><td><code>D G E B A C F</code></td><td>15% (7)</td></tr><tr><td><code>D B G E A F C</code></td><td>28% (13)</td></tr><tr><td><em>in bianco</em></td><td>2% (1)</td></tr></tbody></table></div><div class="colonna"><p>Nella <strong>visita simmetrica (inorder)</strong> l&#x27;ordine è: <strong>sottoalbero sinistro → radice → sottoalbero destro</strong>.</p><ol><li><strong>Sottoalbero sinistro di A (radice B):</strong><ul><li>sinistra di B: <code>D</code></li><li>radice: <code>B</code></li><li>destra di B (radice E): sinistra di E è <code>G</code>, poi radice <code>E</code>, destra vuota → <code>G E</code></li><li>risultato: <code>D B G E</code></li></ul></li><li><strong>Radice:</strong> <code>A</code></li><li><strong>Sottoalbero destro di A (radice C):</strong><ul><li>sinistra di C vuota, radice <code>C</code>, destra di C è <code>F</code> → <code>C F</code></li></ul></li></ol><p>Unendo tutto: <strong><code>D B G E A C F</code></strong>.</p><p><strong>Errori comuni.</strong> Scambiare il verso dei figli unici: <code>G</code> è figlio <strong>sinistro</strong> di <code>E</code> (quindi precede <code>E</code>), mentre <code>F</code> è figlio <strong>destro</strong> di <code>C</code> (quindi segue <code>C</code>).</p></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 2</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>D G E B F C A</code></td><td>59% (27)</td></tr><tr><td><code>D E G B F C A</code></td><td>11% (5)</td></tr><tr><td><code>G D E B F C A</code></td><td>15% (7)</td></tr><tr><td><code>D G E B C F A</code></td><td>7% (3)</td></tr><tr><td><em>in bianco</em></td><td>9% (4)</td></tr></tbody></table></div><div class="colonna"><p>Nella <strong>visita posticipata (postorder)</strong> l&#x27;ordine è: <strong>sottoalbero sinistro → sottoalbero destro → radice</strong>.</p><ol><li><strong>Sottoalbero sinistro di A (radice B):</strong><ul><li>sinistra di B: <code>D</code></li><li>destra di B (radice E): sinistra <code>G</code>, destra vuota, radice <code>E</code> → <code>G E</code></li><li>radice <code>B</code> → <code>D G E B</code></li></ul></li><li><strong>Sottoalbero destro di A (radice C):</strong><ul><li>sinistra vuota, destra <code>F</code>, radice <code>C</code> → <code>F C</code></li></ul></li><li><strong>Radice:</strong> <code>A</code></li></ol><p>Unendo tutto: <strong><code>D G E B F C A</code></strong>. La radice <code>A</code> compare sempre per <strong>ultima</strong> (e ogni nodo compare dopo tutti i suoi figli).</p><p><strong>Errori comuni.</strong></p><ul><li><code>G D E B F C A</code> visita la foglia più profonda <code>G</code> prima di <code>D</code>, ma <code>D</code> è il sottoalbero sinistro di <code>B</code> e viene visitato interamente prima del sottoalbero destro (<code>E</code> e <code>G</code>)</li><li><code>D E G B F C A</code> mette <code>E</code> prima del proprio figlio <code>G</code></li><li><code>D G E B C F A</code> mette <code>C</code> prima del proprio figlio <code>F</code></li></ul></div></div>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b---domanda-3-automi">Modulo B - Domanda 3: automi</h2><p>Si consideri l&#x27;automa a stati finiti mostrato in figura, definito sull&#x27;alfabeto Σ = {0, 1}, con insieme degli stati Q = {q₀, q₁, q₂}, stato iniziale <strong>q₀</strong> e insieme degli stati finali F = {q₂}.</p><p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjAgMjYwIiB3aWR0aD0iNTIwIiBoZWlnaHQ9IjI2MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiPjxkZWZzPjxtYXJrZXIgaWQ9ImFyciIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNyIgbWFya2VySGVpZ2h0PSI3IiBvcmllbnQ9ImF1dG8tc3RhcnQtcmV2ZXJzZSI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjMjIyMjIyIi8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MjAiIGhlaWdodD0iMjYwIiBmaWxsPSIjZmZmZmZmIi8+PGxpbmUgeDE9IjM4IiB5MT0iMTE2IiB4Mj0iODkiIHkyPSIxMTYiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2FycikiLz48cGF0aCBkPSJNMTA2LjAsOTIuMCBDODIuMCwzOC4wIDE1NC4wLDM4LjAgMTMwLjAsODkuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjx0ZXh0IHg9IjExOCIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPjA8L3RleHQ+PHBhdGggZD0iTTE0MS45LDEwNS44IFExOTguMCw4Mi4wIDI1MS4zLDEwNC43IiBmaWxsPSJub25lIiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PHRleHQgeD0iMTk3LjMiIHk9Ijg1LjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPjE8L3RleHQ+PHBhdGggZD0iTTI1NC4xLDEyNi4yIFExOTguMCwxNTAuMCAxNDQuNywxMjcuMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjx0ZXh0IHg9IjE5OC43IiB5PSIxNTcuNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIyMjIyMiI+MTwvdGV4dD48cGF0aCBkPSJNMzA0LjAsMTE2LjAgUTM1OC4wLDExNi4wIDQwOS4wLDExNi4wIiBmaWxsPSJub25lIiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNhcnIpIi8+PHRleHQgeD0iMzU3LjIiIHk9IjEwNi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj4wPC90ZXh0PjxwYXRoIGQ9Ik00MjYuMCw5Mi4wIEM0MDIuMCwzOC4wIDQ3NC4wLDM4LjAgNDUwLjAsODkuMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjx0ZXh0IHg9IjQzOCIgeT0iNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMyMjIyMjIiPjA8L3RleHQ+PHBhdGggZD0iTTQyMC4yLDEzNC45IFEyNzguMCwyODYuMCAxMzcuOSwxMzcuMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjYXJyKSIvPjx0ZXh0IHg9IjI3OC41IiB5PSIyMzEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIyMjIyMiI+MTwvdGV4dD48Y2lyY2xlIGN4PSIxMTgiIGN5PSIxMTYiIHI9IjI2IiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiMyMjIyMjIiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjExOCIgeT0iMTIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj5xPHRzcGFuIGR5PSI0IiBmb250LXNpemU9IjEzIj4wPC90c3Bhbj48L3RleHQ+PGNpcmNsZSBjeD0iMjc4IiBjeT0iMTE2IiByPSIyNiIgZmlsbD0iI2Y1ZjVmNSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyNzgiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzIyMjIyMiI+cTx0c3BhbiBkeT0iNCIgZm9udC1zaXplPSIxMyI+MTwvdHNwYW4+PC90ZXh0PjxjaXJjbGUgY3g9IjQzOCIgY3k9IjExNiIgcj0iMjYiIGZpbGw9IiNlZWY0ZmEiIHN0cm9rZT0iIzIyMjIyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNDM4IiBjeT0iMTE2IiByPSIyMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjIyMjIyIiBzdHJva2Utd2lkdGg9IjEuOCIvPjx0ZXh0IHg9IjQzOCIgeT0iMTIyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjIyMjIyIj5xPHRzcGFuIGR5PSI0IiBmb250LXNpemU9IjEzIj4yPC90c3Bhbj48L3RleHQ+PC9zdmc+Cg==" alt="Automa a stati finiti con stati q0 (iniziale), q1 e q2 (finale, doppio cerchio) sull&#x27;alfabeto {0, 1}: da q0 con 0 si resta in q0 e con 1 si va in q1; da q1 con 0 si va in q2 e con 1 si va in q0; da q2 con 0 si resta in q2 e con 1 si va in q0."></p><ul><li>L&#x27;automa è: <code>deterministico e riconosce le stringhe con un numero dispari di 1 che terminano con 0</code>, <code>deterministico e riconosce le stringhe che contengono la sottostringa 10</code>, <code>non deterministico e riconosce le stringhe con un numero dispari di 1 che terminano con 0</code>, <code>deterministico e riconosce le stringhe con un numero pari di 1 che terminano con 0</code></li><li>Tra le seguenti, la stringa <strong>accettata</strong> dall&#x27;automa è: <code>010110</code>, <code>1010</code>, <code>1011</code>, <code>000</code></li></ul>
+    
+  </div>
+</section>
+
+<section class="slide" role="group" aria-roledescription="diapositiva" tabindex="-1">
+  <div class="slide-inner">
+    <h2 id="modulo-b---domanda-3-soluzione">Modulo B - Domanda 3: soluzione</h2><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 1</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>deterministico e riconosce le stringhe con un numero dispari di 1 che terminano con 0</code></td><td>43% (20)</td></tr><tr><td><code>deterministico e riconosce le stringhe che contengono la sottostringa 10</code></td><td>13% (6)</td></tr><tr><td><code>non deterministico e riconosce le stringhe con un numero dispari di 1 che terminano con 0</code></td><td>15% (7)</td></tr><tr><td><code>deterministico e riconosce le stringhe con un numero pari di 1 che terminano con 0</code></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>28% (13)</td></tr></tbody></table></div><div class="colonna"><ul><li><strong>Determinismo:</strong> da ogni stato esce <strong>esattamente una</strong> transizione per <code>0</code> e una per <code>1</code> (mai più di una per lo stesso simbolo), quindi è <strong>deterministico (ASFD)</strong>.</li><li><strong>Significato degli stati:</strong> ogni <code>1</code> letto alterna tra numero <strong>pari</strong> di <code>1</code> (<code>q₀</code>) e numero <strong>dispari</strong> di <code>1</code> (<code>q₁</code>); leggere <code>0</code> non cambia la parità degli <code>1</code> (da <code>q₀</code> si resta in <code>q₀</code>, da <code>q₁</code> o <code>q₂</code> si va/resta in <code>q₂</code>).</li></ul><table><thead><tr><th>Stato</th><th>Significato</th></tr></thead><tbody><tr><td><code>q₀</code> (iniziale)</td><td>numero <strong>pari</strong> di <code>1</code> letti finora</td></tr><tr><td><code>q₁</code></td><td>numero <strong>dispari</strong> di <code>1</code> e ultimo simbolo <code>1</code></td></tr><tr><td><code>q₂</code> (finale)</td><td>numero <strong>dispari</strong> di <code>1</code> e ultimo simbolo <strong><code>0</code></strong></td></tr></tbody></table><p><strong>Errori comuni.</strong></p><ul><li>Pensare che sia <strong>non deterministico</strong> perché più archi con lo stesso simbolo <em>entrano</em> nello stesso stato (<code>q₀</code> o <code>q₂</code>): il determinismo guarda solo gli archi in <strong>uscita</strong> da ciascuno stato.</li><li>Pensare che riconosca «le stringhe che contengono <code>10</code>» guardando solo <code>q₀ —1→ q₁ —0→ q₂</code>, dimenticando che un successivo <code>1</code> riporta da <code>q₂</code> in <code>q₀</code>.</li></ul></div></div><div class="affiancati"><div class="colonna"><table><thead><tr><th>Menu 2</th><th>Risposte</th></tr></thead><tbody><tr class="corretta"><td><code>010110</code></td><td>59% (27)</td></tr><tr><td><code>1010</code></td><td>7% (3)</td></tr><tr><td><code>1011</code></td><td>7% (3)</td></tr><tr><td><code>000</code></td><td>0% (0)</td></tr><tr><td><em>in bianco</em></td><td>28% (13)</td></tr></tbody></table></div><div class="colonna"><p>Tracciamo le quattro stringhe a partire dallo stato iniziale <code>q₀</code>:</p><table><thead><tr><th>Stringa</th><th>Percorso</th><th>Stato finale</th><th>Esito</th></tr></thead><tbody><tr class="corretta"><td><code>010110</code></td><td><code>q₀ → q₀ → q₁ → q₂ → q₀ → q₁ → q₂</code></td><td><code>q₂ ∈ F</code></td><td>accettata</td></tr><tr><td><code>1010</code></td><td><code>q₀ → q₁ → q₂ → q₀ → q₀</code></td><td><code>q₀ ∉ F</code></td><td>rifiutata</td></tr><tr><td><code>1011</code></td><td><code>q₀ → q₁ → q₂ → q₀ → q₁</code></td><td><code>q₁ ∉ F</code></td><td>rifiutata</td></tr><tr><td><code>000</code></td><td><code>q₀ → q₀ → q₀ → q₀</code></td><td><code>q₀ ∉ F</code></td><td>rifiutata</td></tr></tbody></table><p>Solo <code>010110</code> termina nello stato finale <code>q₂</code> (ha tre <code>1</code>, numero dispari, e finisce con <code>0</code>).</p></div></div>
+    
+  </div>
+</section>
+
+</div>
+<div class="sr-only" id="slide-announcer" aria-live="polite" aria-atomic="true"></div>
+<div class="controls">
+  <div class="nav">
+    <button type="button" id="prev">Indietro</button>
+    <button type="button" id="next">Avanti</button>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progress"></div></div>
+  <div class="counter" id="counter" aria-hidden="true">1 / 28</div>
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license" style="display:flex;align-items:center;opacity:0.6;">
+    <img src="https://licensebuttons.net/l/by-nc-sa/4.0/80x15.png" alt="CC BY-NC-SA 4.0" style="height:15px;border-radius:0;margin:0;">
+  </a>
+</div>
+<script>
+const slides = Array.from(document.querySelectorAll(".slide"));
+const counter = document.getElementById("counter");
+const progress = document.getElementById("progress");
+const announcer = document.getElementById("slide-announcer");
+let current = 0;
+
+function slideLabel(slide, index) {
+  const heading = slide.querySelector("h1, h2, h3");
+  const title = heading ? heading.textContent.trim() : "";
+  const position = `Diapositiva ${index + 1} di ${slides.length}`;
+  return title ? `${position}: ${title}` : position;
+}
+
+function updateSlide(index, options) {
+  const opts = options || {};
+  current = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+  const activeSlide = slides[current];
+  const label = slideLabel(activeSlide, current);
+  activeSlide.setAttribute("aria-label", label);
+  announcer.textContent = label;
+
+  if (opts.moveFocus) {
+    activeSlide.focus({ preventScroll: true });
+  }
+
+  const anchor = activeSlide.querySelector("[id]");
+  if (anchor) {
+    history.replaceState(null, "", `#${anchor.id}`);
+  }
+}
+
+document.getElementById("prev").addEventListener("click", () => updateSlide(current - 1, { moveFocus: true }));
+document.getElementById("next").addEventListener("click", () => updateSlide(current + 1, { moveFocus: true }));
+
+document.addEventListener("keydown", (event) => {
+  if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+    event.preventDefault();
+    updateSlide(current + 1, { moveFocus: true });
+  }
+  if (["ArrowLeft", "PageUp"].includes(event.key)) {
+    event.preventDefault();
+    updateSlide(current - 1, { moveFocus: true });
+  }
+  if (event.key === "Home") updateSlide(0, { moveFocus: true });
+  if (event.key === "End") updateSlide(slides.length - 1, { moveFocus: true });
+});
+
+function slideFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id ? document.getElementById(id) : null;
+  const slide = target ? target.closest(".slide") : null;
+  const index = slide ? slides.indexOf(slide) : -1;
+  return index;
+}
+
+window.addEventListener("hashchange", () => {
+  const index = slideFromHash();
+  if (index >= 0 && index !== current) updateSlide(index, { moveFocus: true });
+});
+
+const startIndex = slideFromHash();
+updateSlide(startIndex >= 0 ? startIndex : 0);
+
+</script>
+</body>
+</html>

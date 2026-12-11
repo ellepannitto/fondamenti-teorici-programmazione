@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250" font-family="Arial, sans-serif">
+<rect width="560" height="250" fill="white"/>
+<text x="135" y="32" text-anchor="middle" font-size="20" fill="#2e7d32" font-weight="bold">Simmetrica</text>
+<text x="425" y="32" text-anchor="middle" font-size="20" fill="#c62828" font-weight="bold">Non simmetrica</text>
+<rect x="60" y="50" width="50" height="50" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+<rect x="110" y="50" width="50" height="50" fill="#bbdefb" stroke="#555" stroke-width="1.5"/>
+<rect x="160" y="50" width="50" height="50" fill="#c8e6c9" stroke="#555" stroke-width="1.5"/>
+<rect x="60" y="100" width="50" height="50" fill="#bbdefb" stroke="#555" stroke-width="1.5"/>
+<rect x="110" y="100" width="50" height="50" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+<rect x="160" y="100" width="50" height="50" fill="#ffe0b2" stroke="#555" stroke-width="1.5"/>
+<rect x="60" y="150" width="50" height="50" fill="#c8e6c9" stroke="#555" stroke-width="1.5"/>
+<rect x="110" y="150" width="50" height="50" fill="#ffe0b2" stroke="#555" stroke-width="1.5"/>
+<rect x="160" y="150" width="50" height="50" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+<rect x="350" y="50" width="50" height="50" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+<rect x="400" y="50" width="50" height="50" fill="#ffcdd2" stroke="#555" stroke-width="1.5"/>
+<rect x="450" y="50" width="50" height="50" fill="#c8e6c9" stroke="#555" stroke-width="1.5"/>
+<rect x="350" y="100" width="50" height="50" fill="#ffcdd2" stroke="#555" stroke-width="1.5"/>
+<rect x="400" y="100" width="50" height="50" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+<rect x="450" y="100" width="50" height="50" fill="#ffe0b2" stroke="#555" stroke-width="1.5"/>
+<rect x="350" y="150" width="50" height="50" fill="#c8e6c9" stroke="#555" stroke-width="1.5"/>
+<rect x="400" y="150" width="50" height="50" fill="#ffe0b2" stroke="#555" stroke-width="1.5"/>
+<rect x="450" y="150" width="50" height="50" fill="#eeeeee" stroke="#555" stroke-width="1.5"/>
+<text x="135" y="225" text-anchor="middle" font-size="16" fill="#333">caselle speculari uguali</text>
+<text x="425" y="225" text-anchor="middle" font-size="16" fill="#333">M[0][1] = 7, M[1][0] = 2</text>
+<line x1="60" y1="50" x2="210" y2="200" stroke="#555" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
+<line x1="350" y1="50" x2="500" y2="200" stroke="#555" stroke-width="2" stroke-dasharray="6 5" opacity="0.6"/>
+<text x="85.0" y="82.0" text-anchor="middle" font-size="20" fill="#222">1</text>
+<text x="135.0" y="82.0" text-anchor="middle" font-size="20" fill="#222">7</text>
+<text x="185.0" y="82.0" text-anchor="middle" font-size="20" fill="#222">3</text>
+<text x="85.0" y="132.0" text-anchor="middle" font-size="20" fill="#222">7</text>
+<text x="135.0" y="132.0" text-anchor="middle" font-size="20" fill="#222">4</text>
+<text x="185.0" y="132.0" text-anchor="middle" font-size="20" fill="#222">9</text>
+<text x="85.0" y="182.0" text-anchor="middle" font-size="20" fill="#222">3</text>
+<text x="135.0" y="182.0" text-anchor="middle" font-size="20" fill="#222">9</text>
+<text x="185.0" y="182.0" text-anchor="middle" font-size="20" fill="#222">8</text>
+<text x="375.0" y="82.0" text-anchor="middle" font-size="20" fill="#222">1</text>
+<text x="425.0" y="82.0" text-anchor="middle" font-size="20" fill="#222">7</text>
+<text x="475.0" y="82.0" text-anchor="middle" font-size="20" fill="#222">3</text>
+<text x="375.0" y="132.0" text-anchor="middle" font-size="20" fill="#222">2</text>
+<text x="425.0" y="132.0" text-anchor="middle" font-size="20" fill="#222">4</text>
+<text x="475.0" y="132.0" text-anchor="middle" font-size="20" fill="#222">9</text>
+<text x="375.0" y="182.0" text-anchor="middle" font-size="20" fill="#222">3</text>
+<text x="425.0" y="182.0" text-anchor="middle" font-size="20" fill="#222">9</text>
+<text x="475.0" y="182.0" text-anchor="middle" font-size="20" fill="#222">8</text>
+</svg>
